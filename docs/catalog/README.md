@@ -1,0 +1,4 @@
+# Catalog
+Migration 0002 adds catalog_requests, catalog_bindings and catalog_projections (reserved). Existing UUID, users and cards preserved. Global project.manage required for discovery/adopt/logs/host; project.read for card and metrics. No scoped rights; production blocked.
+POST /api/v1/projects/discover -> 202 portal request, then GET status_url until succeeded; GET /api/v1/discovery for inventory. POST /api/v1/projects/{id}/adopt with candidate_id, expected_compose_name, inventory_revision and Idempotency-Key; read operation status to reconcile. Lost replies use same persistent command. Never assume 202 means bound. Unknown health on outage. UI uses existing theme and local assets.
+Current limitations: reconciliation is request-driven; stored projection table reserved, background cursor/resync not implemented; current observations read directly via IPC. No desired-state mutation. No deployment.

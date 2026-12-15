@@ -1,0 +1,28 @@
+[Unit]
+Description=CHKPZ Stage 4 storage agent
+After=chkpz-vault.service
+Requires=chkpz-vault.service
+[Service]
+Type=simple
+User=root
+EnvironmentFile=/etc/chkpz/vault.conf
+WorkingDirectory=/opt/chkpz-vault
+ExecStart=/opt/chkpz-vault/venv/bin/python -B -m agent.storage_service --web-uid ${CHKPZ_WEB_UID} --gid ${CHKPZ_VAULT_GID}
+RuntimeDirectory=chkpz/storage chkpz/storage-input
+RuntimeDirectoryMode=0755
+StateDirectory=chkpz-storage
+StateDirectoryMode=0700
+UMask=0077
+LimitCORE=0
+NoNewPrivileges=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/run/chkpz/storage /run/chkpz/storage-input /var/lib/chkpz-storage /srv/chkpz-projects
+PrivateTmp=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+MemoryMax=768M
+TasksMax=24
+Restart=on-failure
+RestartSec=5
+[Install]
+WantedBy=multi-user.target

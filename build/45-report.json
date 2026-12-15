@@ -1,0 +1,182 @@
+{
+  "release": "4.0.0-alpha.7",
+  "base": "alpha.6",
+  "status": "partial_candidate",
+  "passed": false,
+  "generated_at": "2026-12-14T09:20:24.565076+00:00",
+  "python": "3.12.16",
+  "tool_versions": {
+    "fastapi": "0.141.1",
+    "sqlalchemy": "2.0.45",
+    "yaml": "6.0.3",
+    "cryptography": "50.0.0"
+  },
+  "local_steps": [
+    {
+      "name": "regression",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-v"
+      ],
+      "exit_code": 0,
+      "status": "PASS",
+      "log": "build/alpha7/regression.log",
+      "sha256": "215a5fa801492fbdbbf09e025eb21b61395e895104d8f7dec1a1ba22aa890255"
+    },
+    {
+      "name": "states",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "app/domain/states.py"
+      ],
+      "exit_code": 0,
+      "status": "PASS",
+      "log": "build/alpha7/states.log",
+      "sha256": "4f7e0373bc526b586323d3b6a6f223254811e8fc717df84d0be98fa8ef4d6be5"
+    },
+    {
+      "name": "fixtures-check",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/make_fixtures.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "status": "PASS",
+      "log": "build/alpha7/fixtures-check.log",
+      "sha256": "87e8e528836906a8e7de29356ee9a83ce610d5ca9406fd61d721b21db8a5719a"
+    },
+    {
+      "name": "fixtures-validate",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/validate_fixtures.py"
+      ],
+      "exit_code": 0,
+      "status": "PASS",
+      "log": "build/alpha7/fixtures-validate.log",
+      "sha256": "882c04ccf48db8b400602fce7a33c7e8fcddcee0afd1613262271be283fa64ae"
+    },
+    {
+      "name": "monitoring-render",
+      "command": [
+        "node",
+        "tests/monitoring-render.js"
+      ],
+      "exit_code": 0,
+      "status": "PASS",
+      "log": "build/alpha7/monitoring-render.log",
+      "sha256": "e0c5f0a151db8efdc3dc0127586ef0ffbe3d50182b07daff53da8f1221ed2b73"
+    },
+    {
+      "name": "js-syntax",
+      "command": [
+        "bash",
+        "-ec",
+        "for f in app/static/{core,catalog,monitoring,icons,storage,releases}.js; do node --check \"$f\"; done"
+      ],
+      "exit_code": 0,
+      "status": "PASS",
+      "log": "build/alpha7/js-syntax.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "shell-syntax",
+      "command": [
+        "bash",
+        "-ec",
+        "for f in install.sh scripts/*.sh; do bash -n \"$f\"; done"
+      ],
+      "exit_code": 0,
+      "status": "PASS",
+      "log": "build/alpha7/shell-syntax.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "file-limits",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/check-file-limits.py"
+      ],
+      "exit_code": 0,
+      "status": "PASS",
+      "log": "build/alpha7/file-limits.log",
+      "sha256": "85ef6865fd06225f8b7ced3b93b8cb9b496b18a5fcec463a4bcc9b5e517de111"
+    }
+  ],
+  "gate_0a2": "not_closed",
+  "P1": "not_closed",
+  "P2": "not_closed",
+  "not_run": {
+    "docker": "unavailable",
+    "mariadb": "unavailable",
+    "af_unix": "unavailable",
+    "forgejo_runner_registry": "not integrated",
+    "vm": "not deployed",
+    "offline_images": "unavailable",
+    "1c": "unavailable",
+    "browser": "attempted, Chromium executable absent",
+    "resource_measurements": "not_run",
+    "npm_0a1": "toolchain absent"
+  },
+  "not_implemented": [
+    "MFA",
+    "root vault bootstrap/rotation/revoke/pin service",
+    "MariaDB provisioning/adoption/readonly query runtime",
+    "per-project socket worker/full file manager",
+    "project backup rehearsal",
+    "Forgejo/OCI/Runner integration",
+    "CI dispatcher/admission/build/rehearsal/push/ready/GC",
+    "separate EPF blob store/retention"
+  ],
+  "artifacts_sha256": {
+    "agent/files.py": "94b789e0e0fcd74bda002b233a73ac3647eddc7f8ed3672bdeedf8889b6e76af",
+    "agent/git_snapshot.py": "b6665cb584167be3dc51da50d9ff117a1e27438b530c07d0617bbd7e23efcbd1",
+    "app/releases/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "app/releases/api.py": "7a7a6bd37f48697074c8c0e1ff32860940e9840362d582f7260178e06f586907",
+    "app/releases/archive.py": "a0ac0b727be3bc57dfe3f31c4dfb7dff3334f30876d982da708bba0112d68188",
+    "app/releases/manifest.py": "a3e60a6aea4a957a35befa3dfa45ccbbf3a1d74600bf00d6954b9ed4e38e9663",
+    "app/releases/materialize.py": "606ed1a873bffa9d1d31b424c667cce3dab1fe3ed5c5e7ae491c43b5cc40476b",
+    "app/releases/schema.py": "3d1215126b5e4734e23949eb2f30adf1e99724dbf2c582acbbde4358f3a0b306",
+    "app/static/catalog.js": "c1bc18bd70283603ef9dbf74c8092140231b2068f7380a28d77f4c94a6edf962",
+    "app/static/core.js": "f0e66d0f20edc1b3cdd3d071b8815e3a19008d6f0c8cbacf7137e1c1cc1b0073",
+    "app/static/icons.js": "91b639c52753a84d1bacdfb9b5c8fd7a06c53a1fcbe11bff37d26251bfda9abd",
+    "app/static/monitoring.js": "fb1ddcf86e46fa68795bff224e5fcde92b0097693175541bff86e18db830e3d8",
+    "app/static/releases.js": "ee78ee71abe53b1538a743c897f5e7289e932df184b057d5ef691985e4feff6e",
+    "app/static/storage.js": "11a9d91dd09406e928a2d54210bcd69eb4921b91fe772e2aae46b96bff00807f",
+    "app/storage/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "app/storage/api.py": "d27349f6ecc7018fa2c2dd043e1c4a721c9cb84100567ab955d44b877dca88d5",
+    "app/storage/schema.py": "5475ac55e455daea0a0abd4ab5f21f83c1885c53fad9772d707da31672badafd",
+    "app/storage/settings.py": "cea06bf46f856bd2a07ede159249379045a955d052128684e4e8783d5a7d31a2",
+    "app/storage/sql_policy.py": "0234aa2b525add8dbc4e6b311c1d376224afbe825e8c24a35308e32c24d54964",
+    "app/storage/vault.py": "5934f39fef14f689e4d194eb44b7e86358a80d6ff76b42e09d5a4335d37060c8",
+    "compose.yaml": "76cb9af6343c4e25d3e6b5107b299fbf950b2e9437f5e40db19377d47228f93d",
+    "contracts/chkpz-agent-ipc-v1.yaml": "59be157d3c28e30807d70f64d30d23ba5507f321b3f215975723dd13dfbd7f0c",
+    "contracts/chkpz-ingest-v1.yaml": "5bf020fe3825f6a8ae37c2f21f230e18f32b0e8d798445c7efef2dbd1fc9e6e5",
+    "contracts/chkpz-project-tasks-v1.yaml": "ddc04164cdea932eb78b9e8730d2fd53d338f7a83c955b0f717754c4c414b6b5",
+    "contracts/internal-stage45.openapi.json": "16327b24e7491f9bd6ce753e2a1e361e034e3a21bf49a8c1a7f297413664b596",
+    "install.sh": "344d8f28e0ea7a4e7b473a3c49bc9f1aa3afbf0cef7de3d4018a5086ebd5206c",
+    "migrations/versions/0001_foundation.py": "2850bab7f4113d33770a2c20643b399a3f61f71bab8e99794edba71db6e758fd",
+    "migrations/versions/0002_catalog.py": "11de7a6c87692bdf0aaf3614607218078a3ba5d00fc80fab26be18324860d9ac",
+    "migrations/versions/0003_ingest.py": "daa9f8f9cbeb535bbb138e449d99ef245e3ee4ac763198ec99cce3ec555d152d",
+    "migrations/versions/0004_storage.py": "8faa8f4f4e21eb72aede2fd2943ec1528f64642b4eae0c3a2e02f9b5534595a5",
+    "migrations/versions/0005_releases.py": "407de91113b5b2f6f06cc6850048892605c7537cda2ef77df28531faaa0fd378",
+    "migrations/versions/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "test_counts": {
+    "total": 37,
+    "pass": 35,
+    "not_run": 2,
+    "fail": 0
+  },
+  "browser_attempt": {
+    "command": "PYTHONPATH=. python3 tests/browser_smoke.py",
+    "status": "NOT_RUN",
+    "exit_code": 1,
+    "log": "build/alpha7/browser.log",
+    "sha256": "4c294f0b744290609e1a55af7728d9c3a29c74851b1442c80b25527323def11f"
+  }
+}

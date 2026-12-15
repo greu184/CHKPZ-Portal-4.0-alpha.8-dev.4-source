@@ -1,0 +1,127 @@
+name: chkpz-core4-test
+services:
+  db:
+    pull_policy: never
+    image: chkpz/mariadb:10.11-core4
+    command: ["--innodb-buffer-pool-size=512M","--max-connections=100","--local-infile=0"]
+    environment:
+      MARIADB_ROOT_PASSWORD_FILE: /run/secrets/root_password
+      MARIADB_DATABASE: chkpz_portal
+    secrets: [root_password, migrate_password, runtime_password, ingest_password]
+    volumes:
+      - core-db:/var/lib/mysql
+      - ./infra/init-db.sh:/docker-entrypoint-initdb.d/10-core.sh:ro
+    healthcheck:
+      test: ["CMD","healthcheck.sh","--connect","--innodb_initialized"]
+      interval: 5s
+      timeout: 4s
+      retries: 30
+      start_period: 30s
+    mem_limit: 1g
+    restart: unless-stopped
+  migrate:
+    pull_policy: never
+    image: chkpz/portal:4.0.0-alpha.8-dev.4
+    profiles: ["setup"]
+    user: "${CHKPZ_UID}:${CHKPZ_GID}"
+    environment:
+      CHKPZ_DB_MODE: mariadb
+      CHKPZ_DB_HOST: db
+      CHKPZ_DB_USER: portal_migrate
+      CHKPZ_DB_PASSWORD_FILE: /run/secrets/migrate_password
+    secrets: [migrate_password]
+    depends_on:
+      db: {condition: service_healthy}
+    command: ["python","-m","alembic","upgrade","head"]
+  web:
+    pull_policy: never
+    image: chkpz/portal:4.0.0-alpha.8-dev.4
+    user: "${CHKPZ_UID}:${CHKPZ_GID}"
+    environment:
+      CHKPZ_DB_MODE: mariadb
+      CHKPZ_DB_HOST: db
+      CHKPZ_DB_USER: portal_runtime
+      CHKPZ_DB_PASSWORD_FILE: /run/secrets/runtime_password
+      CHKPZ_ENV: development
+      CHKPZ_IMPORT_ROOT: /quarantine
+      CHKPZ_PORT: ${CHKPZ_PORT:-8501}
+    secrets: [runtime_password]
+    volumes:
+      - ./ingest-ipc/admin:/ipc-admin:ro
+      - ./quarantine:/quarantine
+    depends_on:
+      db: {condition: service_healthy}
+    ports:
+      - "${CHKPZ_BIND_IP:-0.0.0.0}:${CHKPZ_PORT:-8501}:8000"
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    tmpfs: ["/tmp"]
+    mem_limit: 384m
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready',timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+  chkpz-receiver:
+    image: chkpz/portal:4.0.0-alpha.8-dev.4
+    pull_policy: never
+    user: "10002:${CHKPZ_GID}"
+    command: ["python","-m","uvicorn","app.ingest.receiver:factory","--factory","--host","0.0.0.0","--port","8080","--workers","1","--limit-concurrency","20","--no-access-log","--no-proxy-headers"]
+    networks: [ingest]
+    volumes:
+      - ./ingest-state:/spool
+      - ./ingest-ipc/admin:/ipc-admin
+      - ./ingest-ipc/worker:/ipc-worker
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    tmpfs: ["/tmp"]
+    mem_limit: 128m
+    restart: unless-stopped
+    sysctls:
+      net.ipv4.ip_forward: "0"
+    healthcheck:
+      test: ["CMD","python","-c","from app.ingest.ipc import call; assert call('/ipc-admin/receiver.sock','diagnostics')['result']['ready']"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+  chkpz-worker:
+    image: chkpz/portal:4.0.0-alpha.8-dev.4
+    pull_policy: never
+    user: "10003:${CHKPZ_GID}"
+    environment:
+      CHKPZ_DB_MODE: mariadb
+      CHKPZ_DB_NAME: chkpz_ingest
+      CHKPZ_DB_HOST: db
+      CHKPZ_DB_USER: ingest_worker
+      CHKPZ_DB_PASSWORD_FILE: /run/secrets/ingest_password
+    secrets: [ingest_password]
+    command: ["python","-m","app.ingest.worker"]
+    volumes:
+      - ./ingest-ipc/worker:/ipc-worker:ro
+    depends_on:
+      db: {condition: service_healthy}
+      chkpz-receiver: {condition: service_healthy}
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    tmpfs: ["/tmp"]
+    mem_limit: 128m
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD","python","-c","import time,os; assert time.time()-os.stat('/tmp/worker-ready').st_mtime<30"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+networks:
+  ingest:
+    internal: true
+volumes:
+  core-db:
+secrets:
+  root_password: {file: ./secrets/root_password}
+  migrate_password: {file: ./secrets/migrate_password}
+  runtime_password: {file: ./secrets/runtime_password}
+  ingest_password: {file: ./secrets/ingest_password}

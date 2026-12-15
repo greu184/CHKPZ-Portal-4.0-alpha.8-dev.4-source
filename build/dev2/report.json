@@ -1,0 +1,120 @@
+{
+  "release": "4.0-alpha.8-dev.2",
+  "scope": "stage4 only",
+  "python": "3.12.16",
+  "local_steps": [
+    {
+      "name": "regression",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-t",
+        ".",
+        "-v"
+      ],
+      "status": "PASS",
+      "exit_code": 0,
+      "sha256": "fcd9ee1cd8d2c87711b600a1d2ba6b8488a393b4536f99516a38ca69e7faf81b"
+    },
+    {
+      "name": "states",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "app/domain/states.py"
+      ],
+      "status": "PASS",
+      "exit_code": 0,
+      "sha256": "4f7e0373bc526b586323d3b6a6f223254811e8fc717df84d0be98fa8ef4d6be5"
+    },
+    {
+      "name": "fixtures",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/make_fixtures.py",
+        "--check"
+      ],
+      "status": "PASS",
+      "exit_code": 0,
+      "sha256": "87e8e528836906a8e7de29356ee9a83ce610d5ca9406fd61d721b21db8a5719a"
+    },
+    {
+      "name": "fixture-validation",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/validate_fixtures.py"
+      ],
+      "status": "PASS",
+      "exit_code": 0,
+      "sha256": "882c04ccf48db8b400602fce7a33c7e8fcddcee0afd1613262271be283fa64ae"
+    },
+    {
+      "name": "file-limits",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/check-file-limits.py"
+      ],
+      "status": "PASS",
+      "exit_code": 0,
+      "sha256": "85ef6865fd06225f8b7ced3b93b8cb9b496b18a5fcec463a4bcc9b5e517de111"
+    },
+    {
+      "name": "js-syntax",
+      "command": [
+        "bash",
+        "-ec",
+        "for f in app/static/*.js; do node --check \"$f\"; done"
+      ],
+      "status": "PASS",
+      "exit_code": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "shell-syntax",
+      "command": [
+        "bash",
+        "-ec",
+        "for f in install.sh scripts/*.sh; do bash -n \"$f\"; done"
+      ],
+      "status": "PASS",
+      "exit_code": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "frozen-contracts",
+      "command": [
+        "git",
+        "diff",
+        "--exit-code",
+        "HEAD",
+        "--",
+        "contracts",
+        "app/domain",
+        "migrations"
+      ],
+      "status": "PASS",
+      "exit_code": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "local_tests": {
+    "total": 50,
+    "pass": 48,
+    "not_run": 2
+  },
+  "gate_P1": "NOT_RUN",
+  "external_not_run": [
+    "MariaDB TLS/provision/grants/SELECT/backup/rehearsal/transfer",
+    "AF_UNIX peer credentials",
+    "systemd service and project UID worker",
+    "Docker install/update",
+    "browser E2E",
+    "real pilot/1C",
+    "P1 invariants"
+  ],
+  "stage4_complete": false,
+  "evidence_scope": "Real scratch file operations, SQLite and simulated IPC; no host effects"
+}

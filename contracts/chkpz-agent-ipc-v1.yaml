@@ -1,0 +1,753 @@
+openapi: 3.0.3
+info:
+  title: CHKPZ internal agent IPC
+  version: 1.0.0
+  description: HTTP over local Unix socket only. SO_PEERCRED required; no TCP.
+paths:
+  /v1/commands:
+    post:
+      summary: Durable allow-listed command
+      parameters: []
+      responses:
+        '200':
+          description: Read or replay
+          content:
+            application/json:
+              schema:
+                type: object
+        '403':
+          description: Denied
+          content:
+            application/json:
+              schema:
+                type: object
+        '404':
+          description: Unknown
+          content:
+            application/json:
+              schema:
+                type: object
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                type: object
+        '413':
+          description: Too large
+          content:
+            application/json:
+              schema:
+                type: object
+        '422':
+          description: Validation
+          content:
+            application/json:
+              schema:
+                type: object
+        '429':
+          description: Capacity
+          content:
+            application/json:
+              schema:
+                type: object
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                type: object
+        '202':
+          description: Durably accepted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ack'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Command'
+  /v1/commands/{id}:
+    get:
+      summary: /v1/commands/{id}
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Read or replay
+          content:
+            application/json:
+              schema:
+                type: object
+        '403':
+          description: Denied
+          content:
+            application/json:
+              schema:
+                type: object
+        '404':
+          description: Unknown
+          content:
+            application/json:
+              schema:
+                type: object
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                type: object
+        '413':
+          description: Too large
+          content:
+            application/json:
+              schema:
+                type: object
+        '422':
+          description: Validation
+          content:
+            application/json:
+              schema:
+                type: object
+        '429':
+          description: Capacity
+          content:
+            application/json:
+              schema:
+                type: object
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                type: object
+  /v1/commands/{id}/steps:
+    get:
+      summary: /v1/commands/{id}/steps
+      parameters:
+      - name: after_seq
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Read or replay
+          content:
+            application/json:
+              schema:
+                type: object
+        '403':
+          description: Denied
+          content:
+            application/json:
+              schema:
+                type: object
+        '404':
+          description: Unknown
+          content:
+            application/json:
+              schema:
+                type: object
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                type: object
+        '413':
+          description: Too large
+          content:
+            application/json:
+              schema:
+                type: object
+        '422':
+          description: Validation
+          content:
+            application/json:
+              schema:
+                type: object
+        '429':
+          description: Capacity
+          content:
+            application/json:
+              schema:
+                type: object
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                type: object
+  /v1/inventory:
+    get:
+      summary: /v1/inventory
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Read or replay
+          content:
+            application/json:
+              schema:
+                type: object
+        '403':
+          description: Denied
+          content:
+            application/json:
+              schema:
+                type: object
+        '404':
+          description: Unknown
+          content:
+            application/json:
+              schema:
+                type: object
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                type: object
+        '413':
+          description: Too large
+          content:
+            application/json:
+              schema:
+                type: object
+        '422':
+          description: Validation
+          content:
+            application/json:
+              schema:
+                type: object
+        '429':
+          description: Capacity
+          content:
+            application/json:
+              schema:
+                type: object
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                type: object
+  /v1/observations:
+    get:
+      summary: /v1/observations
+      parameters:
+      - name: after_seq
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Read or replay
+          content:
+            application/json:
+              schema:
+                type: object
+        '403':
+          description: Denied
+          content:
+            application/json:
+              schema:
+                type: object
+        '404':
+          description: Unknown
+          content:
+            application/json:
+              schema:
+                type: object
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                type: object
+        '413':
+          description: Too large
+          content:
+            application/json:
+              schema:
+                type: object
+        '422':
+          description: Validation
+          content:
+            application/json:
+              schema:
+                type: object
+        '429':
+          description: Capacity
+          content:
+            application/json:
+              schema:
+                type: object
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                type: object
+  /v1/observations/latest:
+    get:
+      summary: /v1/observations/latest
+      parameters:
+      - name: project_id
+        in: query
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Read or replay
+          content:
+            application/json:
+              schema:
+                type: object
+        '403':
+          description: Denied
+          content:
+            application/json:
+              schema:
+                type: object
+        '404':
+          description: Unknown
+          content:
+            application/json:
+              schema:
+                type: object
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                type: object
+        '413':
+          description: Too large
+          content:
+            application/json:
+              schema:
+                type: object
+        '422':
+          description: Validation
+          content:
+            application/json:
+              schema:
+                type: object
+        '429':
+          description: Capacity
+          content:
+            application/json:
+              schema:
+                type: object
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                type: object
+  /v1/metrics:
+    get:
+      summary: /v1/metrics
+      parameters:
+      - name: project_id
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: window
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Read or replay
+          content:
+            application/json:
+              schema:
+                type: object
+        '403':
+          description: Denied
+          content:
+            application/json:
+              schema:
+                type: object
+        '404':
+          description: Unknown
+          content:
+            application/json:
+              schema:
+                type: object
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                type: object
+        '413':
+          description: Too large
+          content:
+            application/json:
+              schema:
+                type: object
+        '422':
+          description: Validation
+          content:
+            application/json:
+              schema:
+                type: object
+        '429':
+          description: Capacity
+          content:
+            application/json:
+              schema:
+                type: object
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                type: object
+  /v1/logs:
+    get:
+      summary: /v1/logs
+      parameters:
+      - name: project_id
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: service_key
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Read or replay
+          content:
+            application/json:
+              schema:
+                type: object
+        '403':
+          description: Denied
+          content:
+            application/json:
+              schema:
+                type: object
+        '404':
+          description: Unknown
+          content:
+            application/json:
+              schema:
+                type: object
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                type: object
+        '413':
+          description: Too large
+          content:
+            application/json:
+              schema:
+                type: object
+        '422':
+          description: Validation
+          content:
+            application/json:
+              schema:
+                type: object
+        '429':
+          description: Capacity
+          content:
+            application/json:
+              schema:
+                type: object
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                type: object
+  /v1/host/status:
+    get:
+      summary: /v1/host/status
+      parameters: []
+      responses:
+        '200':
+          description: Read or replay
+          content:
+            application/json:
+              schema:
+                type: object
+        '403':
+          description: Denied
+          content:
+            application/json:
+              schema:
+                type: object
+        '404':
+          description: Unknown
+          content:
+            application/json:
+              schema:
+                type: object
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                type: object
+        '413':
+          description: Too large
+          content:
+            application/json:
+              schema:
+                type: object
+        '422':
+          description: Validation
+          content:
+            application/json:
+              schema:
+                type: object
+        '429':
+          description: Capacity
+          content:
+            application/json:
+              schema:
+                type: object
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                type: object
+  /v1/health:
+    get:
+      summary: /v1/health
+      parameters: []
+      responses:
+        '200':
+          description: Read or replay
+          content:
+            application/json:
+              schema:
+                type: object
+        '403':
+          description: Denied
+          content:
+            application/json:
+              schema:
+                type: object
+        '404':
+          description: Unknown
+          content:
+            application/json:
+              schema:
+                type: object
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                type: object
+        '413':
+          description: Too large
+          content:
+            application/json:
+              schema:
+                type: object
+        '422':
+          description: Validation
+          content:
+            application/json:
+              schema:
+                type: object
+        '429':
+          description: Capacity
+          content:
+            application/json:
+              schema:
+                type: object
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                type: object
+  /v1/ready:
+    get:
+      summary: /v1/ready
+      parameters: []
+      responses:
+        '200':
+          description: Read or replay
+          content:
+            application/json:
+              schema:
+                type: object
+        '403':
+          description: Denied
+          content:
+            application/json:
+              schema:
+                type: object
+        '404':
+          description: Unknown
+          content:
+            application/json:
+              schema:
+                type: object
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                type: object
+        '413':
+          description: Too large
+          content:
+            application/json:
+              schema:
+                type: object
+        '422':
+          description: Validation
+          content:
+            application/json:
+              schema:
+                type: object
+        '429':
+          description: Capacity
+          content:
+            application/json:
+              schema:
+                type: object
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                type: object
+components:
+  schemas:
+    Command:
+      type: object
+      additionalProperties: false
+      required:
+      - command_id
+      - actor_id
+      - kind
+      - command_type
+      - project_id
+      - issued_at
+      - expires_at
+      - idempotency_key
+      - payload_hash
+      - target
+      properties:
+        command_id:
+          type: string
+          format: uuid
+        actor_id:
+          type: string
+          format: uuid
+        kind:
+          type: string
+          enum:
+          - task
+        command_type:
+          type: string
+          enum:
+          - inventory.refresh
+          - registry.bind
+        project_id:
+          type: string
+          format: uuid
+          nullable: true
+        issued_at:
+          type: string
+        expires_at:
+          type: string
+        idempotency_key:
+          type: string
+        payload_hash:
+          type: string
+          pattern: ^[a-f0-9]{64}$
+        target:
+          type: object
+    Ack:
+      type: object
+      required:
+      - command_id
+      - state
+      - seq
+      - accepted_at
+      - duplicate
+      properties:
+        command_id:
+          type: string
+          format: uuid
+        state:
+          type: string
+          enum:
+          - requested
+        seq:
+          type: integer
+        accepted_at:
+          type: string
+          format: date-time
+        duplicate:
+          type: boolean

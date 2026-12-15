@@ -1,0 +1,4 @@
+# Этап 2 — отчёт Alpha 3 (частичная реализация)
+База SHA-256 c1a30de6671cb0a28282cefbcf45aebe3fb7f75e7cb0bdca34d1d6c85f59fe06.
+Реализованы agent/{protocol,server,store,docker,metrics}.py, service/installer; durable WAL FULL, ACK после commit, scoped dedup, переходы states.py, restart recovery, serial worker, read-only binding and discovery, status/metrics/log tail/host, UDS uid validation. Команды ограничены inventory.refresh и registry.bind.
+PASS: fake journal binding/replay/restart/metrics. NOT_RUN: реальный UDS (AF_UNIX EPERM), Docker, systemd, dedicated ACL on VM. До полного A02: priority/lease/admission tests, hard byte quotas, inspect health/events/probes, histogram/p95, stronger secret masking and stderr, stable log cursor, complete typed response schemas, production hardening. No sd_notify/watchdog. Budget service MemoryMax=160M configured, not measured. No real pilot touched.

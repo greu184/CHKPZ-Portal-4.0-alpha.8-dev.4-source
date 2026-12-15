@@ -1,0 +1,2 @@
+# Alpha 4.4 — bootstrap retry and line limits
+User validated DB healthy and dump successful. Bootstrap rejected password; now retries invalid length/mismatch and exits clearly only on cancellation. Existing users unchanged. AGENTS.md records limits; linker enforces limits for text, binary excluded. Two generated bundled JSON files compacted losslessly; gate generation compacts them too. Historical gate report retained, not a new run. Image tag remains alpha.4. 

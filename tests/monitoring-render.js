@@ -1,0 +1,16 @@
+const fs=require("fs"),vm=require("vm"),assert=require("assert");
+const nodes=new Map();
+const ctx=vm.createContext({$:id=>{if(!nodes.has(id))nodes.set(id,{innerHTML:""});return nodes.get(id);},esc:v=>String(v??"").replaceAll("<","&lt;").replaceAll(">","&gt;"),clearTimeout,console});
+vm.runInContext(fs.readFileSync("app/static/monitoring.js","utf8"),ctx);
+ctx.data={latest:{ts:100,cpu_pct:25,ram_pct:65,disk_pct:40,cpu_count:4,kernel:"<unsafe>",groups:[{name:"<project>",running:0,total:1}]},stale:false,docker_stale:false,retention_days:30,points:[{ts:30,cpu_pct:10},{ts:60,cpu_pct:null},{ts:90,cpu_pct:90}]};
+vm.runInContext("monitorRender(data,true)",ctx);
+assert(nodes.get("monCharts").innerHTML.includes("Загрузка CPU"));
+assert(nodes.get("monCharts").innerHTML.includes("M61.00,"));
+assert(nodes.get("monCharts").innerHTML.includes("История ещё не накоплена"));
+assert(nodes.get("monSystem").innerHTML.includes("&lt;unsafe&gt;"));
+assert(nodes.get("monAlerts").innerHTML.includes("&lt;project&gt;"));
+ctx.data.stale=true;
+vm.runInContext("monitorRender(data,false)",ctx);
+assert(nodes.get("monCards").innerHTML.includes("—"));
+assert(nodes.get("monAlerts").innerHTML.includes("Нет свежих измерений"));
+console.log("Monitoring render: PASS (synthetic data, gaps, escaping, stale)");

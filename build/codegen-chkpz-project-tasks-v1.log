@@ -1,0 +1,3 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+✨ openapi-typescript 7.4.2
+🚀 contracts/chkpz-project-tasks-v1.yaml → build/chkpz-project-tasks-v1.d.ts [42.1ms]

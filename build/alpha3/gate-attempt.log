@@ -1,0 +1,12 @@
+=== lint-chkpz-ingest-v1
+=== bundle-chkpz-ingest-v1
+=== codegen-chkpz-ingest-v1
+=== lint-chkpz-project-tasks-v1
+=== bundle-chkpz-project-tasks-v1
+=== codegen-chkpz-project-tasks-v1
+=== tsc
+=== states
+=== fixtures-check
+=== fixtures-generate
+=== fixtures-validate
+passed: True

@@ -1,0 +1,366 @@
+{
+  "batch": {
+    "duplicate_event_id_in_envelope": 400,
+    "effective_max_items_at_64kib": 16,
+    "envelope_max_bytes": 1048576,
+    "envelope_max_items": 100,
+    "id": "batch.partial",
+    "note": "квота исчерпана на 7-м элементе: 1-6 -> 202, 7-20 -> 429; повтор только 14",
+    "overall_http_status": 200
+  },
+  "fixture_version": "2.0.0",
+  "negative_parser": [
+    {
+      "expected": {
+        "error_code": "duplicate_json_key",
+        "http_status": 400
+      },
+      "id": "neg.duplicate_key",
+      "raw_json": "{\"event_id\":\"c00b71dc-2a36-4e1e-87ee-b98cc2b86450\",\"event_id\":\"c00b71dc-2a36-4e1e-87ee-b98cc2b86450\"}"
+    },
+    {
+      "expected": {
+        "error_code": "schema_violation",
+        "http_status": 422
+      },
+      "id": "neg.float_in_details",
+      "raw_json": "{\"details\":{\"ratio\":1.25}}"
+    },
+    {
+      "expected": {
+        "error_code": "schema_violation",
+        "http_status": 422
+      },
+      "id": "neg.int_out_of_range",
+      "raw_json": "{\"details\":{\"count\":9007199254740992}}"
+    },
+    {
+      "expected": {
+        "error_code": "non_ascii_key",
+        "http_status": 422
+      },
+      "id": "neg.non_ascii_key",
+      "raw_json": "{\"details\":{\"счёт\":1}}"
+    },
+    {
+      "expected": {
+        "error_code": "invalid_unicode",
+        "http_status": 400
+      },
+      "id": "neg.lone_surrogate",
+      "raw_json": "{\"message\":\"\\ud800\"}"
+    }
+  ],
+  "negative_semantic": [
+    {
+      "expected": {
+        "error_code": "schema_violation",
+        "http_status": 422
+      },
+      "id": "neg.string_too_long",
+      "payload": {
+        "code": "sync.failed",
+        "details": {
+          "note": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        "event_id": "c00b71dc-2a36-4e1e-87ee-b98cc2b86450",
+        "kind": "event",
+        "message": "Ошибка 1С",
+        "occurred_at": "2026-12-11T02:00:00Z",
+        "severity": "ERROR"
+      }
+    },
+    {
+      "expected": {
+        "error_code": "payload_conflict",
+        "http_status": 409
+      },
+      "id": "neg.payload_conflict",
+      "payload": {
+        "code": "sync.failed",
+        "details": {
+          "count": 2,
+          "note": "Строка \"А\"\nБ",
+          "ratio": "1.25",
+          "retry": false
+        },
+        "event_id": "c00b71dc-2a36-4e1e-87ee-b98cc2b86450",
+        "kind": "event",
+        "message": "Другое сообщение",
+        "occurred_at": "2026-12-11T02:00:00Z",
+        "severity": "ERROR"
+      }
+    },
+    {
+      "expected": {
+        "error_code": "expired_request",
+        "http_status": 422
+      },
+      "id": "neg.expired_task_request",
+      "payload": {
+        "code": "task.requested",
+        "correlation_id": "run-123",
+        "event_id": "6f2c1b90-4a77-4d55-8e21-9b3c5d7e8f10",
+        "expires_at": "2020-01-01T00:00:00Z",
+        "kind": "task_request",
+        "occurred_at": "2026-12-11T02:00:10Z",
+        "severity": "INFO",
+        "task_key": "sync.run"
+      }
+    },
+    {
+      "expected": {
+        "error_code": "unknown_event_code",
+        "http_status": 422
+      },
+      "id": "neg.unknown_event_code",
+      "payload": {
+        "code": "not.registered",
+        "details": {
+          "count": 2,
+          "note": "Строка \"А\"\nБ",
+          "ratio": "1.25",
+          "retry": false
+        },
+        "event_id": "c00b71dc-2a36-4e1e-87ee-b98cc2b86450",
+        "kind": "event",
+        "message": "Ошибка 1С",
+        "occurred_at": "2026-12-11T02:00:00Z",
+        "severity": "ERROR"
+      }
+    }
+  ],
+  "normalization_pair": {
+    "nfc_sha256": "f47558f700f7c0ac7f4547ad9d1d2f6487fcca1a85e150cee84af0c53b172269",
+    "nfd_sha256": "7bcfdda6f34e5a25575170724ca0afd89dc92906b9d7f9716d0d05080bac452a"
+  },
+  "positive": [
+    {
+      "canonical_bytes": 256,
+      "canonical_hex": "7b22636f6465223a2273796e632e6661696c6564222c2264657461696c73223a7b22636f756e74223a322c226e6f7465223a22d0a1d182d180d0bed0bad0b0205c22d0905c225c6ed091222c22726174696f223a22312e3235222c227265747279223a66616c73657d2c226576656e745f6964223a2263303062373164632d326133362d346531652d383765652d623938636332623836343530222c226b696e64223a226576656e74222c226d657373616765223a22d09ed188d0b8d0b1d0bad0b02031d0a1222c226f636375727265645f6174223a22323032362d31322d31315430323a30303a30305a222c227365766572697479223a224552524f52227d",
+      "canonical_utf8": "{\"code\":\"sync.failed\",\"details\":{\"count\":2,\"note\":\"Строка \\\"А\\\"\\nБ\",\"ratio\":\"1.25\",\"retry\":false},\"event_id\":\"c00b71dc-2a36-4e1e-87ee-b98cc2b86450\",\"kind\":\"event\",\"message\":\"Ошибка 1С\",\"occurred_at\":\"2026-12-11T02:00:00Z\",\"severity\":\"ERROR\"}",
+      "expected": {
+        "http_status": 202,
+        "receipt_state": "pending"
+      },
+      "id": "event.basic",
+      "input_variants": [
+        {
+          "code": "sync.failed",
+          "details": {
+            "count": 2,
+            "note": "Строка \"А\"\nБ",
+            "ratio": "1.25",
+            "retry": false
+          },
+          "event_id": "c00b71dc-2a36-4e1e-87ee-b98cc2b86450",
+          "kind": "event",
+          "message": "Ошибка 1С",
+          "occurred_at": "2026-12-11T02:00:00Z",
+          "severity": "ERROR"
+        },
+        {
+          "code": "sync.failed",
+          "details": {
+            "count": 2,
+            "note": "Строка \"А\"\nБ",
+            "ratio": "1.25",
+            "retry": false
+          },
+          "event_id": "c00b71dc-2a36-4e1e-87ee-b98cc2b86450",
+          "kind": "event",
+          "message": "Ошибка 1С",
+          "occurred_at": "2026-12-11T02:00:00Z",
+          "severity": "ERROR"
+        },
+        {
+          "code": "sync.failed",
+          "details": {
+            "count": 2,
+            "note": "Строка \"А\"\nБ",
+            "ratio": "1.25",
+            "retry": false
+          },
+          "event_id": "c00b71dc-2a36-4e1e-87ee-b98cc2b86450",
+          "kind": "event",
+          "message": "Ошибка 1С",
+          "occurred_at": "2026-12-11T02:00:00Z",
+          "severity": "ERROR"
+        },
+        {
+          "code": "sync.failed",
+          "details": {
+            "count": 2,
+            "note": "Строка \"А\"\nБ",
+            "ratio": "1.25",
+            "retry": false
+          },
+          "event_id": "c00b71dc-2a36-4e1e-87ee-b98cc2b86450",
+          "kind": "event",
+          "message": "Ошибка 1С",
+          "occurred_at": "2026-12-11T02:00:00Z",
+          "severity": "ERROR"
+        },
+        {
+          "code": "sync.failed",
+          "details": {
+            "count": 2,
+            "note": "Строка \"А\"\nБ",
+            "ratio": "1.25",
+            "retry": false
+          },
+          "event_id": "c00b71dc-2a36-4e1e-87ee-b98cc2b86450",
+          "kind": "event",
+          "message": "Ошибка 1С",
+          "occurred_at": "2026-12-11T02:00:00Z",
+          "severity": "ERROR"
+        }
+      ],
+      "receipt_id": "4dbbf348-4476-5fff-a631-73181d1faf76",
+      "sha256": "f47558f700f7c0ac7f4547ad9d1d2f6487fcca1a85e150cee84af0c53b172269",
+      "source_id": "219da467-a0b7-436f-8e0c-ba714229c4cf"
+    },
+    {
+      "canonical_bytes": 256,
+      "canonical_hex": "7b22636f6465223a2273796e632e6661696c6564222c2264657461696c73223a7b22636f756e74223a322c226e6f7465223a22d0a1d182d180d0bed0bad0b0205c22d0905c225c6ed091222c22726174696f223a22312e3235222c227265747279223a66616c73657d2c226576656e745f6964223a2263303062373164632d326133362d346531652d383765652d623938636332623836343530222c226b696e64223a226576656e74222c226d657373616765223a22d09ed188d0b8d0b1d0bad0b02031d0a1222c226f636375727265645f6174223a22323032362d31322d31315430323a30303a30305a222c227365766572697479223a224552524f52227d",
+      "canonical_utf8": "{\"code\":\"sync.failed\",\"details\":{\"count\":2,\"note\":\"Строка \\\"А\\\"\\nБ\",\"ratio\":\"1.25\",\"retry\":false},\"event_id\":\"c00b71dc-2a36-4e1e-87ee-b98cc2b86450\",\"kind\":\"event\",\"message\":\"Ошибка 1С\",\"occurred_at\":\"2026-12-11T02:00:00Z\",\"severity\":\"ERROR\"}",
+      "expected": {
+        "http_status": 200,
+        "receipt_state": "processed"
+      },
+      "id": "event.replay",
+      "input_variants": [
+        {
+          "code": "sync.failed",
+          "details": {
+            "count": 2,
+            "note": "Строка \"А\"\nБ",
+            "ratio": "1.25",
+            "retry": false
+          },
+          "event_id": "c00b71dc-2a36-4e1e-87ee-b98cc2b86450",
+          "kind": "event",
+          "message": "Ошибка 1С",
+          "occurred_at": "2026-12-11T02:00:00Z",
+          "severity": "ERROR"
+        }
+      ],
+      "receipt_id": "4dbbf348-4476-5fff-a631-73181d1faf76",
+      "sha256": "f47558f700f7c0ac7f4547ad9d1d2f6487fcca1a85e150cee84af0c53b172269",
+      "source_id": "219da467-a0b7-436f-8e0c-ba714229c4cf"
+    },
+    {
+      "canonical_bytes": 194,
+      "canonical_hex": "7b22636f6465223a226170706c69636174696f6e2e686561727462656174222c22636f6e6669675f7265766973696f6e223a372c226576656e745f6964223a2230643561346135322d376433652d346131652d396331312d326236663061396437633331222c226b696e64223a22686561727462656174222c226f636375727265645f6174223a22323032362d31322d31315430323a30303a30355a222c227365766572697479223a22494e464f222c2276657273696f6e223a22312e322e30227d",
+      "canonical_utf8": "{\"code\":\"application.heartbeat\",\"config_revision\":7,\"event_id\":\"0d5a4a52-7d3e-4a1e-9c11-2b6f0a9d7c31\",\"kind\":\"heartbeat\",\"occurred_at\":\"2026-12-11T02:00:05Z\",\"severity\":\"INFO\",\"version\":\"1.2.0\"}",
+      "expected": {
+        "http_status": 202,
+        "receipt_state": "pending"
+      },
+      "id": "heartbeat.basic",
+      "input_variants": [
+        {
+          "code": "application.heartbeat",
+          "config_revision": 7,
+          "event_id": "0d5a4a52-7d3e-4a1e-9c11-2b6f0a9d7c31",
+          "kind": "heartbeat",
+          "occurred_at": "2026-12-11T02:00:05Z",
+          "severity": "INFO",
+          "version": "1.2.0"
+        }
+      ],
+      "receipt_id": "015dce76-f770-5b7e-a715-cfbe7aad1720",
+      "sha256": "9880372942b797195bbfed1a188e623f208a23ade128c2da8d9f65368b95d07c",
+      "source_id": "219da467-a0b7-436f-8e0c-ba714229c4cf"
+    },
+    {
+      "canonical_bytes": 237,
+      "canonical_hex": "7b22636f6465223a227461736b2e726571756573746564222c22636f7272656c6174696f6e5f6964223a2272756e2d313233222c226576656e745f6964223a2236663263316239302d346137372d346435352d386532312d396233633564376538663130222c22657870697265735f6174223a22323032362d31322d31315430333a30303a31305a222c226b696e64223a227461736b5f72657175657374222c226f636375727265645f6174223a22323032362d31322d31315430323a30303a31305a222c227365766572697479223a22494e464f222c227461736b5f6b6579223a2273796e632e72756e227d",
+      "canonical_utf8": "{\"code\":\"task.requested\",\"correlation_id\":\"run-123\",\"event_id\":\"6f2c1b90-4a77-4d55-8e21-9b3c5d7e8f10\",\"expires_at\":\"2026-12-11T03:00:10Z\",\"kind\":\"task_request\",\"occurred_at\":\"2026-12-11T02:00:10Z\",\"severity\":\"INFO\",\"task_key\":\"sync.run\"}",
+      "expected": {
+        "http_status": 202,
+        "receipt_state": "pending"
+      },
+      "id": "task_request.basic",
+      "input_variants": [
+        {
+          "code": "task.requested",
+          "correlation_id": "run-123",
+          "event_id": "6f2c1b90-4a77-4d55-8e21-9b3c5d7e8f10",
+          "expires_at": "2026-12-11T03:00:10Z",
+          "kind": "task_request",
+          "occurred_at": "2026-12-11T02:00:10Z",
+          "severity": "INFO",
+          "task_key": "sync.run"
+        }
+      ],
+      "receipt_id": "d35ffe62-210f-5861-960c-0b7b76f0840f",
+      "sha256": "3f5d79c1844f3d20f99c22055c7717555d7f3a821e27dca46823d84f04d9e7b7",
+      "source_id": "219da467-a0b7-436f-8e0c-ba714229c4cf"
+    },
+    {
+      "canonical_bytes": 340,
+      "canonical_hex": "7b22636f6465223a227461736b2e636f6d706c65746564222c22636f7272656c6174696f6e5f6964223a2272756e2d313233222c22636f756e74657273223a7b226661696c6564223a302c2270726f636573736564223a3132307d2c226475726174696f6e5f6d73223a3331303030302c226576656e745f6964223a2262376533643463352d316132622d346333642d396538662d306131623263336434653566222c226b696e64223a227461736b5f726573756c74222c226f636375727265645f6174223a22323032362d31322d31315430323a30353a31305a222c226f7065726174696f6e5f6964223a2230313933366632652d386333612d376234312d396635322d366437653861396230633164222c22726573756c745f636f6465223a226f6b222c22726573756c745f737461747573223a22737563636565646564222c227365766572697479223a22494e464f227d",
+      "canonical_utf8": "{\"code\":\"task.completed\",\"correlation_id\":\"run-123\",\"counters\":{\"failed\":0,\"processed\":120},\"duration_ms\":310000,\"event_id\":\"b7e3d4c5-1a2b-4c3d-9e8f-0a1b2c3d4e5f\",\"kind\":\"task_result\",\"occurred_at\":\"2026-12-11T02:05:10Z\",\"operation_id\":\"01936f2e-8c3a-7b41-9f52-6d7e8a9b0c1d\",\"result_code\":\"ok\",\"result_status\":\"succeeded\",\"severity\":\"INFO\"}",
+      "expected": {
+        "http_status": 202,
+        "receipt_state": "pending"
+      },
+      "id": "task_result.basic",
+      "input_variants": [
+        {
+          "code": "task.completed",
+          "correlation_id": "run-123",
+          "counters": {
+            "failed": 0,
+            "processed": 120
+          },
+          "duration_ms": 310000,
+          "event_id": "b7e3d4c5-1a2b-4c3d-9e8f-0a1b2c3d4e5f",
+          "kind": "task_result",
+          "occurred_at": "2026-12-11T02:05:10Z",
+          "operation_id": "01936f2e-8c3a-7b41-9f52-6d7e8a9b0c1d",
+          "result_code": "ok",
+          "result_status": "succeeded",
+          "severity": "INFO"
+        }
+      ],
+      "receipt_id": "3b3ea3a9-de3f-5615-95c4-8a6add8b9f8c",
+      "sha256": "9e4ffb4ea9f51b94e6b263d3d972478468573560a976d4a233eff2ae285cf2af",
+      "source_id": "219da467-a0b7-436f-8e0c-ba714229c4cf"
+    }
+  ],
+  "profile": {
+    "base": "RFC 8785 (subset)",
+    "hash": "sha256(canonical_utf8_bytes)",
+    "name": "CHKPZ-JCS-1",
+    "receipt": {
+      "algorithm": "UUIDv5",
+      "name": "lower(source_id) + ':' + lower(event_id)",
+      "namespace": "a936fa14-3f39-4ffc-a326-3733e68bdcdc"
+    },
+    "rules": [
+      "ASCII object keys only",
+      "no Unicode normalization",
+      "integers within +/-(2^53-1)",
+      "decimals as strings",
+      "reject duplicate keys, lone surrogates, non-integer numbers",
+      "-0 normalized to 0",
+      "hash over canonical form of parsed object",
+      "transport whitespace and key order are not significant"
+    ]
+  },
+  "sizing": {
+    "at_1kib": {
+      "hours_at_5ps": 5.69,
+      "max_ps_for_24h": 1.19,
+      "receiver_events": 102400,
+      "sender_events": 32768,
+      "sender_hours_at_5ps": 1.82,
+      "sender_max_ps_for_24h": 0.379
+    },
+    "drain_formula": "backlog / (rate_limit - arrival_rate)",
+    "sender_buffer_bytes": 33554432,
+    "source_quota_bytes": 104857600
+  }
+}

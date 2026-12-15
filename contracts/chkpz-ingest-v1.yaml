@@ -1,0 +1,261 @@
+openapi: 3.1.0
+info:
+  title: CHKPZ 4.0 Project Ingest
+  version: 1.2.0
+  description: |
+    Канонический контракт "проект -> приёмник". Три обязательных маршрута.
+    project_id/source_id выводятся из токена; значения из тела игнорируются.
+    202 = durable receipt в spool (не запись в MariaDB и не выполнение команды).
+    200 = идентичный повтор. 409 = известный конфликт event_id.
+    Канонизация CHKPZ-JCS-1: RFC 8785 в подмножестве — ASCII-ключи, без нормализации
+    Unicode, целые в пределах +/-(2^53-1), bool/null, десятичные значения строкой.
+    Хеш считается от канонической формы разобранного объекта: пробелы и порядок
+    ключей в транспорте допустимы и на хеш не влияют. Отклоняются duplicate keys,
+    lone surrogates, любые нецелые числа, не-ASCII ключи. -0 нормализуется в 0.
+    receipt_id = UUIDv5(namespace a936fa14-3f39-4ffc-a326-3733e68bdcdc,
+    name = lower(source_id) + ":" + lower(event_id)). Горизонт replay 30 дней.
+servers:
+  - url: http://{host}:{port}
+    description: Внутренний адрес выдаёт агент; наружу не публикуется.
+    variables:
+      host: {default: chkpz-receiver}
+      port: {default: "8080"}
+security: [{sourceToken: []}]
+x-chkpz-limits:
+  max_event_bytes: 65536
+  max_batch_items: 100
+  max_batch_bytes: 1048576
+  rate_limit_per_source: {sustained: 5, burst: 20}
+  source_quota_bytes_default: 104857600
+paths:
+  /ingest/v1/events:
+    post:
+      operationId: ingestEvent
+      summary: Приём одного сообщения (до 64 КиБ)
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: '#/components/schemas/Event'}}}
+      responses:
+        '202':
+          description: Durably accepted; обработка может быть pending.
+          content: {application/json: {schema: {$ref: '#/components/schemas/Receipt'}}}
+        '200':
+          description: Известный идентичный повтор; тот же receipt.
+          content: {application/json: {schema: {$ref: '#/components/schemas/Receipt'}}}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '409': {$ref: '#/components/responses/Conflict'}
+        '413': {$ref: '#/components/responses/TooLarge'}
+        '422': {$ref: '#/components/responses/Unprocessable'}
+        '429': {$ref: '#/components/responses/RateLimited'}
+        '503': {$ref: '#/components/responses/Unavailable'}
+  /ingest/v1/events/batch:
+    post:
+      operationId: ingestEventBatch
+      summary: Приём пакета (до 100 сообщений и до 1 МиБ)
+      description: |
+        Лимит по байтам главнее лимита по количеству: 1 МиБ вмещает не более
+        16 сообщений по 64 КиБ. Отправитель режет пакет по байтам.
+        Невалидный конверт (malformed JSON, duplicate keys, >100 элементов,
+        >1 МиБ, повтор event_id внутри конверта) отклоняется целиком до обработки.
+        Валидный конверт всегда даёт общий 200 и статус на каждый элемент в порядке
+        входа. Частичный приём допустим: элементы 200/202 durable, остальные
+        429/503 повторяются отправителем отдельно; 409/413/422 не повторяются без
+        изменения содержимого. Пакет списывает N единиц rate limit.
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: '#/components/schemas/BatchRequest'}}}
+      responses:
+        '200':
+          description: Результат по каждому элементу, включая отказы.
+          content: {application/json: {schema: {$ref: '#/components/schemas/BatchResponse'}}}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '413': {$ref: '#/components/responses/TooLarge'}
+        '429': {$ref: '#/components/responses/RateLimited'}
+        '503': {$ref: '#/components/responses/Unavailable'}
+  /ingest/v1/receipts/{event_id}:
+    get:
+      operationId: getReceipt
+      summary: Состояние квитанции аутентифицированного источника
+      parameters:
+        - {name: event_id, in: path, required: true, schema: {type: string, format: uuid}}
+      responses:
+        '200':
+          description: Квитанция. pending не означает успех выполнения.
+          content: {application/json: {schema: {$ref: '#/components/schemas/Receipt'}}}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '503': {$ref: '#/components/responses/Unavailable'}
+components:
+  securitySchemes:
+    sourceToken:
+      type: http
+      scheme: bearer
+      description: |
+        Токен источника. Ротация с окном двойного приёма. Кеш приёмника авторитетен
+        (write-through при ротации/отзыве): при недоступной MariaDB известный
+        действующий токен принимается без ограничения по давности; fail-closed
+        применяется к неизвестному токену, выключенному источнику и неполному кешу.
+  responses:
+    BadRequest:
+      description: Невалидный JSON/конверт; обработка не начата.
+      content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}
+    Unauthorized:
+      description: Токен отсутствует, неизвестен или отозван.
+      content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}
+    Forbidden:
+      description: Источник выключен или действие вне scope.
+      content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}
+    NotFound:
+      description: Квитанция не найдена или горизонт replay истёк.
+      content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}
+    Conflict:
+      description: Известный конфликт event_id с другим хешем.
+      content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}
+    TooLarge:
+      description: Превышен лимит сообщения или конверта.
+      content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}
+    Unprocessable:
+      description: Семантика вне контракта (schema, allow-list, срок).
+      content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}
+    RateLimited:
+      description: Rate limit или квота источника; ACK не выдан.
+      headers: {Retry-After: {schema: {type: integer, minimum: 1}}}
+      content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}
+    Unavailable:
+      description: Spool/зависимость недоступна; ACK не выдан.
+      headers: {Retry-After: {schema: {type: integer, minimum: 1}}}
+      content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}
+  schemas:
+    Event:
+      type: object
+      additionalProperties: false
+      required: [event_id, occurred_at, kind, code, severity]
+      properties:
+        event_id: {type: string, format: uuid}
+        occurred_at: {type: string, format: date-time}
+        kind: {type: string, enum: [event, heartbeat, task_request, task_result]}
+        code: {type: string, pattern: '^[a-z][a-z0-9_.-]{0,95}$'}
+        severity: {type: string, enum: [INFO, WARNING, ERROR, CRITICAL]}
+        message: {type: string, maxLength: 512}
+        correlation_id: {type: string, maxLength: 128}
+        details:
+          type: object
+          maxProperties: 20
+          propertyNames: {pattern: '^[a-z][a-z0-9_.]{0,63}$'}
+          additionalProperties:
+            type: [string, integer, boolean, 'null']
+            maxLength: 256
+            minimum: -9007199254740991
+            maximum: 9007199254740991
+        version: {type: string, maxLength: 64}
+        config_revision: {type: integer, minimum: 0}
+        task_key: {type: string, pattern: '^[a-z][a-z0-9_.-]{0,63}$'}
+        expires_at: {type: string, format: date-time}
+        operation_id: {type: string, format: uuid}
+        result_status: {type: string, enum: [succeeded, failed, cancelled]}
+        result_code: {type: string, maxLength: 96}
+        duration_ms: {type: integer, minimum: 0, maximum: 86400000}
+        counters:
+          type: object
+          maxProperties: 20
+          propertyNames: {pattern: '^[a-z][a-z0-9_.]{0,63}$'}
+          additionalProperties: {type: integer, minimum: 0, maximum: 9007199254740991}
+      allOf:
+        - if: {required: [kind], properties: {kind: {const: heartbeat}}}
+          then: {required: [version]}
+        - if: {required: [kind], properties: {kind: {const: task_request}}}
+          then: {required: [task_key, expires_at]}
+        - if: {required: [kind], properties: {kind: {const: task_result}}}
+          then: {required: [operation_id, result_status]}
+    Receipt:
+      type: object
+      additionalProperties: false
+      required: [event_id, receipt_id, state, received_at, payload_hash]
+      properties:
+        event_id: {type: string, format: uuid}
+        receipt_id: {type: string, format: uuid}
+        state: {type: string, enum: [pending, processed, rejected]}
+        received_at: {type: string, format: date-time}
+        processed_at: {type: string, format: date-time}
+        payload_hash: {type: string, pattern: '^[0-9a-f]{64}$'}
+        duplicate: {type: boolean}
+        stale: {type: boolean}
+        error_code: {type: string, maxLength: 64}
+    BatchRequest:
+      type: object
+      additionalProperties: false
+      required: [events]
+      properties:
+        events:
+          type: array
+          minItems: 1
+          maxItems: 100
+          items: {$ref: '#/components/schemas/Event'}
+    BatchResponse:
+      type: object
+      additionalProperties: false
+      required: [results]
+      properties:
+        results:
+          type: array
+          minItems: 1
+          maxItems: 100
+          items: {$ref: '#/components/schemas/BatchItemResult'}
+    BatchItemResult:
+      type: object
+      additionalProperties: false
+      required: [index, event_id, status]
+      properties:
+        index: {type: integer, minimum: 0, maximum: 99}
+        event_id: {type: string, format: uuid}
+        status: {type: integer, enum: [200, 202, 409, 413, 422, 429, 503]}
+        receipt: {$ref: '#/components/schemas/Receipt'}
+        error: {$ref: '#/components/schemas/Error'}
+    FieldError:
+      type: object
+      additionalProperties: false
+      required: [field, code]
+      properties:
+        field: {type: string, maxLength: 128}
+        code: {type: string, maxLength: 64}
+    Error:
+      type: object
+      additionalProperties: false
+      required: [code, message, request_id]
+      properties:
+        code:
+          type: string
+          maxLength: 64
+          enum:
+            - invalid_envelope
+            - duplicate_json_key
+            - invalid_unicode
+            - non_ascii_key
+            - schema_violation
+            - event_too_large
+            - batch_too_large
+            - batch_too_many_items
+            - batch_duplicate_event_id
+            - unknown_event_code
+            - payload_conflict
+            - expired_request
+            - task_not_allowed
+            - token_invalid
+            - source_disabled
+            - quota_exceeded
+            - rate_limited
+            - spool_unavailable
+            - cache_incomplete
+            - dependency_unavailable
+            - receipt_not_found
+            - internal_error
+        message: {type: string, maxLength: 512}
+        request_id: {type: string, maxLength: 64}
+        field_errors:
+          type: array
+          maxItems: 20
+          items: {$ref: '#/components/schemas/FieldError'}

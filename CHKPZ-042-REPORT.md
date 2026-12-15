@@ -1,0 +1,2 @@
+# Alpha 4.2 — unified installer packaging
+Application image tag remains alpha.4 because application behavior is unchanged. Self-extracting run contains project, Python wheelhouse (locked versions), installer, builder, LAN config. Dockerfile.wheels installs without PyPI. Online first install still downloads Ubuntu packages and Docker base/MariaDB images. Offline linker script can bundle built images on connected builder; target must already have host dependencies or install them from local trusted APT source. No 1C distribution or license supplied. 

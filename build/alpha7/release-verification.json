@@ -1,0 +1,27 @@
+{
+  "release": "alpha.7",
+  "installer_sha256": "e240f17b3d5b43589c001e5f86579114ec9d3954212adf886a3c8490494954d6",
+  "size": 10694031,
+  "checks": [
+    {
+      "command": "bash installer --check",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "command": "bash installer --extract verified-alpha7",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "command": "python3 scripts/check-file-limits.py verified-alpha7",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "command": "compare frozen Alpha6 files and report bytes",
+      "status": "PASS",
+      "exit_code": 0
+    }
+  ]
+}

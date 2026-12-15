@@ -1,0 +1,10 @@
+{
+  "count": 3000,
+  "mean_payload_bytes": 985.0,
+  "physical_peak_snapshot_bytes": 4714496,
+  "physical_after_drain_bytes": 4734976,
+  "accept_seconds": 2.9493060039999364,
+  "drain_seconds": 2.539769860999968,
+  "drain_per_second": 1181.209386750825,
+  "mode": "accelerated_local_sqlite_no_arrival_not_G07"
+}

@@ -1,0 +1,27 @@
+{
+  "release": "alpha.6",
+  "installer_sha256": "04f5965c75f7e4b70ab6ad1c3fb14459a7b8a2564222aa1b5134e9a72d27df4a",
+  "installer_bytes": 10641374,
+  "checks": [
+    {
+      "command": "bash installer --check",
+      "exit_code": 0,
+      "status": "PASS"
+    },
+    {
+      "command": "bash installer --extract verified-alpha6",
+      "exit_code": 0,
+      "status": "PASS"
+    },
+    {
+      "command": "compare Alpha5 contracts/domain/static/agent/migrations 0001/0002; footer-only template diff",
+      "exit_code": 0,
+      "status": "PASS"
+    },
+    {
+      "command": "python3 scripts/check-file-limits.py verified-alpha6",
+      "exit_code": 0,
+      "status": "PASS"
+    }
+  ]
+}

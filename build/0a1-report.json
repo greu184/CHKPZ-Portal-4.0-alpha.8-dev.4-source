@@ -1,0 +1,69 @@
+{
+  "gate": "0A-1",
+  "tools": {
+    "redocly": "1.25.15",
+    "openapi-typescript": "7.4.2",
+    "typescript": "5.6.3",
+    "python": "3.12.16"
+  },
+  "generated_at": "2026-12-11T09:16:30.408876+00:00",
+  "steps": [
+    {
+      "name": "lint-chkpz-ingest-v1",
+      "exit_code": "0"
+    },
+    {
+      "name": "bundle-chkpz-ingest-v1",
+      "exit_code": "0"
+    },
+    {
+      "name": "codegen-chkpz-ingest-v1",
+      "exit_code": "0"
+    },
+    {
+      "name": "lint-chkpz-project-tasks-v1",
+      "exit_code": "0"
+    },
+    {
+      "name": "bundle-chkpz-project-tasks-v1",
+      "exit_code": "0"
+    },
+    {
+      "name": "codegen-chkpz-project-tasks-v1",
+      "exit_code": "0"
+    },
+    {
+      "name": "tsc",
+      "exit_code": "0"
+    },
+    {
+      "name": "states",
+      "exit_code": "0"
+    },
+    {
+      "name": "fixtures-check",
+      "exit_code": "0"
+    },
+    {
+      "name": "fixtures-generate",
+      "exit_code": "0"
+    },
+    {
+      "name": "fixtures-validate",
+      "exit_code": "0"
+    }
+  ],
+  "artifacts_sha256": {
+    "app/domain/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "app/domain/canonical.py": "54f4032c54321476532e9d0110a8659b3e59fe98cab0be5478b531b63971b868",
+    "app/domain/states.py": "df8ed6391e221a9d7d8dfab1ecbc552400a6a3ffed2ea33e523d08693899e46e",
+    "build/chkpz-contract-fixtures.json": "5c85a10b151ff9e7201c69d07c0c1bb00e9ad1bb00d61bfcf4ba4d977637346a",
+    "contracts/chkpz-agent-ipc-v1.yaml": "59be157d3c28e30807d70f64d30d23ba5507f321b3f215975723dd13dfbd7f0c",
+    "contracts/chkpz-ingest-v1.yaml": "5bf020fe3825f6a8ae37c2f21f230e18f32b0e8d798445c7efef2dbd1fc9e6e5",
+    "contracts/chkpz-project-tasks-v1.yaml": "ddc04164cdea932eb78b9e8730d2fd53d338f7a83c955b0f717754c4c414b6b5",
+    "scripts/make_fixtures.py": "392d01ff0dc0afa1fab54012b31b5102732ec4f338a850b46657aa31fb42a928",
+    "scripts/validate_fixtures.py": "3417734c0ee46c06215357c5b0e1978424585f5999c082b358b39a9636e9f4fa",
+    "scripts/verify_0a1.sh": "b31e4dd7653e05e95c276b8b8ad7970b7b9412dc6245b013aea48284cb77205c"
+  },
+  "passed": true
+}

@@ -1,0 +1,9 @@
+.stage-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+#stagePanel{display:grid;gap:16px}
+.stage-pre{font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:320px;overflow:auto;background:var(--bg);padding:12px;border-radius:12px}
+.drop-zone{border:2px dashed var(--line);border-radius:16px;padding:24px;margin:16px 0;text-align:center}
+.drop-zone input{margin-top:12px}
+#uploadProgress{width:100%;accent-color:var(--blue)}
+.wiki-source { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; line-height: 1.65; }
+.permission-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(210px,1fr)); gap: 12px; margin: 18px 0; }
+.permission-grid label { display: flex; gap: 8px; align-items: center; }

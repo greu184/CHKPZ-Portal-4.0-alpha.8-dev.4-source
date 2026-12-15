@@ -1,0 +1,16 @@
+.env
+secrets
+data
+.git
+.venv
+**/__pycache__
+build
+backups
+offline
+*.zip
+*.tar.gz
+
+ingest-state
+ingest-ipc
+
+quarantine

@@ -1,0 +1,13 @@
+.env
+secrets/
+data/
+__pycache__/
+*.pyc
+.venv/
+backups/
+offline/
+
+ingest-state/
+ingest-ipc/
+
+quarantine/

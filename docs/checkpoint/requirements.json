@@ -1,0 +1,144 @@
+{
+  "F01": {
+    "status": "NOT_COMPLETE",
+    "reason": "See docs/checkpoint/RELEASE-REPORT.md; separate components do not establish end-to-end completion",
+    "implemented": "MFA/TOTP/recovery/step-up/project grants; service identities/group scopes incomplete"
+  },
+  "F02": {
+    "status": "NOT_COMPLETE",
+    "reason": "See docs/checkpoint/RELEASE-REPORT.md; separate components do not establish end-to-end completion",
+    "implemented": "Host vault UDS source and encrypted version write/revoke; runtime transport not tested; escrow/key lifecycle incomplete"
+  },
+  "F03": {
+    "status": "NOT_COMPLETE",
+    "reason": "See docs/checkpoint/RELEASE-REPORT.md; separate components do not establish end-to-end completion"
+  },
+  "F04": {
+    "status": "NOT_COMPLETE",
+    "reason": "See docs/checkpoint/RELEASE-REPORT.md; separate components do not establish end-to-end completion",
+    "implemented": "Strict SQL AST and isolated driver source; no IPC/UI or real DB test"
+  },
+  "F05": {
+    "status": "NOT_COMPLETE",
+    "reason": "See docs/checkpoint/RELEASE-REPORT.md; separate components do not establish end-to-end completion"
+  },
+  "F06": {
+    "status": "NOT_COMPLETE",
+    "reason": "See docs/checkpoint/RELEASE-REPORT.md; separate components do not establish end-to-end completion"
+  },
+  "F07": {
+    "status": "NOT_COMPLETE",
+    "reason": "See docs/checkpoint/RELEASE-REPORT.md; separate components do not establish end-to-end completion"
+  },
+  "F08": {
+    "status": "NOT_COMPLETE",
+    "reason": "See docs/checkpoint/RELEASE-REPORT.md; separate components do not establish end-to-end completion"
+  },
+  "F09": {
+    "status": "NOT_COMPLETE",
+    "reason": "See docs/checkpoint/RELEASE-REPORT.md; separate components do not establish end-to-end completion"
+  },
+  "F10": {
+    "status": "NOT_COMPLETE",
+    "reason": "See docs/checkpoint/RELEASE-REPORT.md; separate components do not establish end-to-end completion"
+  },
+  "F11": {
+    "status": "NOT_COMPLETE",
+    "reason": "See docs/checkpoint/RELEASE-REPORT.md; separate components do not establish end-to-end completion"
+  },
+  "F12": {
+    "status": "NOT_COMPLETE",
+    "reason": "See docs/checkpoint/RELEASE-REPORT.md; separate components do not establish end-to-end completion"
+  },
+  "F13": {
+    "status": "NOT_COMPLETE",
+    "reason": "See docs/checkpoint/RELEASE-REPORT.md; separate components do not establish end-to-end completion"
+  },
+  "D01": {
+    "status": "NOT_COMPLETE",
+    "reason": "See docs/checkpoint/RELEASE-REPORT.md; separate components do not establish end-to-end completion"
+  },
+  "D02": {
+    "status": "NOT_COMPLETE",
+    "reason": "See docs/checkpoint/RELEASE-REPORT.md; separate components do not establish end-to-end completion"
+  },
+  "D03": {
+    "status": "NOT_COMPLETE",
+    "reason": "See docs/checkpoint/RELEASE-REPORT.md; separate components do not establish end-to-end completion",
+    "implemented": "Standalone canonical operation journal/locks/outbox; production driver integration missing"
+  },
+  "D04": {
+    "status": "NOT_COMPLETE",
+    "reason": "See docs/checkpoint/RELEASE-REPORT.md; separate components do not establish end-to-end completion"
+  },
+  "D05": {
+    "status": "NOT_COMPLETE",
+    "reason": "See docs/checkpoint/RELEASE-REPORT.md; separate components do not establish end-to-end completion"
+  },
+  "D06": {
+    "status": "NOT_COMPLETE",
+    "reason": "See docs/checkpoint/RELEASE-REPORT.md; separate components do not establish end-to-end completion"
+  },
+  "D07": {
+    "status": "NOT_COMPLETE",
+    "reason": "See docs/checkpoint/RELEASE-REPORT.md; separate components do not establish end-to-end completion"
+  },
+  "D08": {
+    "status": "NOT_COMPLETE",
+    "reason": "See docs/checkpoint/RELEASE-REPORT.md; separate components do not establish end-to-end completion"
+  },
+  "D09": {
+    "status": "NOT_COMPLETE",
+    "reason": "See docs/checkpoint/RELEASE-REPORT.md; separate components do not establish end-to-end completion"
+  },
+  "D10": {
+    "status": "NOT_COMPLETE",
+    "reason": "See docs/checkpoint/RELEASE-REPORT.md; separate components do not establish end-to-end completion"
+  },
+  "D11": {
+    "status": "NOT_COMPLETE",
+    "reason": "See docs/checkpoint/RELEASE-REPORT.md; separate components do not establish end-to-end completion"
+  },
+  "E01": {
+    "status": "NOT_COMPLETE",
+    "reason": "See docs/checkpoint/RELEASE-REPORT.md; separate components do not establish end-to-end completion",
+    "implemented": "Committed event list/filter/detail UI/API; no incident processing"
+  },
+  "E02": {
+    "status": "NOT_COMPLETE",
+    "reason": "See docs/checkpoint/RELEASE-REPORT.md; separate components do not establish end-to-end completion"
+  },
+  "E03": {
+    "status": "NOT_COMPLETE",
+    "reason": "See docs/checkpoint/RELEASE-REPORT.md; separate components do not establish end-to-end completion"
+  },
+  "E04": {
+    "status": "NOT_COMPLETE",
+    "reason": "See docs/checkpoint/RELEASE-REPORT.md; separate components do not establish end-to-end completion"
+  },
+  "E05": {
+    "status": "NOT_COMPLETE",
+    "reason": "See docs/checkpoint/RELEASE-REPORT.md; separate components do not establish end-to-end completion"
+  },
+  "E06": {
+    "status": "NOT_COMPLETE",
+    "reason": "See docs/checkpoint/RELEASE-REPORT.md; separate components do not establish end-to-end completion"
+  },
+  "E07": {
+    "status": "NOT_COMPLETE",
+    "reason": "See docs/checkpoint/RELEASE-REPORT.md; separate components do not establish end-to-end completion",
+    "implemented": "Standalone durable calendar core; service/transport/UI missing"
+  },
+  "E08": {
+    "status": "NOT_COMPLETE",
+    "reason": "See docs/checkpoint/RELEASE-REPORT.md; separate components do not establish end-to-end completion"
+  },
+  "E09": {
+    "status": "NOT_COMPLETE",
+    "reason": "See docs/checkpoint/RELEASE-REPORT.md; separate components do not establish end-to-end completion"
+  },
+  "E10": {
+    "status": "NOT_COMPLETE",
+    "reason": "See docs/checkpoint/RELEASE-REPORT.md; separate components do not establish end-to-end completion"
+  }
+}

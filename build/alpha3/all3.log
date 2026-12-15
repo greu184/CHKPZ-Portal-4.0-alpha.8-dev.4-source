@@ -1,0 +1,15 @@
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_journal_socket_binding_restart (tests.agent.test_ipc.IPC.test_journal_socket_binding_restart) ... skipped 'AF_UNIX denied in executor'
+test_binding_replay_and_metrics (tests.agent.test_store.Journal.test_binding_replay_and_metrics) ... ok
+test_portal_direct_fake (tests.catalog.test_catalog.Catalog.test_portal_direct_fake) ... ok
+test_portal_real_socket (tests.catalog.test_catalog.Catalog.test_portal_real_socket) ... skipped 'AF_UNIX denied in executor'
+test_rate_limit (tests.test_core.CoreTest.test_rate_limit) ... ok
+test_workflow (tests.test_core.CoreTest.test_workflow) ... ok
+test_no_network_commands_and_integrity (tests.test_offline_installer.OfflineInstaller.test_no_network_commands_and_integrity) ... ok
+test_prepare_archive_excludes_secrets (tests.test_offline_installer.OfflineInstaller.test_prepare_archive_excludes_secrets) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 3.314s
+
+OK (skipped=2)

@@ -1,0 +1,60 @@
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_rates_history_and_gap (tests.agent.test_host_monitor.HostMonitorTests.test_rates_history_and_gap) ... ok
+test_journal_socket_binding_restart (tests.agent.test_ipc.IPC.test_journal_socket_binding_restart) ... skipped 'AF_UNIX denied in executor'
+test_binding_replay_and_metrics (tests.agent.test_store.Journal.test_binding_replay_and_metrics) ... ok
+test_portal_direct_fake (tests.catalog.test_catalog.Catalog.test_portal_direct_fake) ... ok
+test_portal_real_socket (tests.catalog.test_catalog.Catalog.test_portal_real_socket) ... skipped 'AF_UNIX denied in executor'
+test_cancel (tests.test_bootstrap_password.BootstrapPassword.test_cancel) ... ok
+test_retry_length_and_mismatch (tests.test_bootstrap_password.BootstrapPassword.test_retry_length_and_mismatch) ... Password length must be 12-256 characters. Try again.
+Password length must be 12-256 characters. Try again.
+Passwords do not match. Try again.
+ok
+test_rate_limit (tests.test_core.CoreTest.test_rate_limit) ... ok
+test_workflow (tests.test_core.CoreTest.test_workflow) ... ok
+test_clean_online (tests.test_host_dependencies.Dependencies.test_clean_online) ... ok
+test_existing_online (tests.test_host_dependencies.Dependencies.test_existing_online) ... ok
+test_offline_existing (tests.test_host_dependencies.Dependencies.test_offline_existing) ... ok
+test_offline_missing (tests.test_host_dependencies.Dependencies.test_offline_missing) ... ok
+test_ack_loss_horizon_conflict (tests.test_ingest.Ingest.test_ack_loss_horizon_conflict) ... ok
+test_batch_wire_size_and_time (tests.test_ingest.Ingest.test_batch_wire_size_and_time) ... ok
+test_cache_corruption_and_disk_full (tests.test_ingest.Ingest.test_cache_corruption_and_disk_full) ... ok
+test_dedupe_conflict_restart (tests.test_ingest.Ingest.test_dedupe_conflict_restart) ... ok
+test_invalid_and_rate (tests.test_ingest.Ingest.test_invalid_and_rate) ... ok
+test_isolation_quota (tests.test_ingest.Ingest.test_isolation_quota) ... ok
+test_partial_quota_and_replay (tests.test_ingest.Ingest.test_partial_quota_and_replay) ... ok
+test_rotation_revocation_schema (tests.test_ingest.Ingest.test_rotation_revocation_schema) ... ok
+test_worker_before_commit_rollback (tests.test_ingest.Ingest.test_worker_before_commit_rollback) ... ok
+test_crash_after_six (tests.test_ingest_crash.Crash.test_crash_after_six) ... ok
+test_preserve_alpha5 (tests.test_ingest_upgrade.Upgrade.test_preserve_alpha5) ... ok
+test_bind (tests.test_lan.LAN.test_bind) ... ok
+test_mapping (tests.test_lan.LAN.test_mapping) ... ok
+test_no_network_commands_and_integrity (tests.test_offline_installer.OfflineInstaller.test_no_network_commands_and_integrity) ... ok
+test_prepare_archive_excludes_secrets (tests.test_offline_installer.OfflineInstaller.test_prepare_archive_excludes_secrets) ... ok
+test_abort_restores_availability_and_preserves_backup (tests.test_operations.OperationTest.test_abort_restores_availability_and_preserves_backup) ... ok
+test_each_crash_is_reconciled_without_repeating_effect (tests.test_operations.OperationTest.test_each_crash_is_reconciled_without_repeating_effect) ... ok
+test_pool_budget_and_heavy_serialization (tests.test_operations.OperationTest.test_pool_budget_and_heavy_serialization) ... ok
+test_bad_archives (tests.test_releases.Archive.test_bad_archives) ... ok
+test_determinism_and_materialize (tests.test_releases.Archive.test_determinism_and_materialize) ... ok
+test_local_git_cas (tests.test_releases.Archive.test_local_git_cas) ... ok
+test_yaml (tests.test_releases.Archive.test_yaml) ... ok
+test_dst_spring_skip_and_fall_once (tests.test_scheduler.SchedulerTest.test_dst_spring_skip_and_fall_once) ... ok
+test_restart_duplicate_ack_and_idempotent_dispatch (tests.test_scheduler.SchedulerTest.test_restart_duplicate_ack_and_idempotent_dispatch) ... ok
+test_isolated_http_scenario (tests.test_security_api.SecurityApiTest.test_isolated_http_scenario) ... ok
+test_mobile_confirmation_is_bound_and_one_use (tests.test_security_runtime.SecurityRuntimeTest.test_mobile_confirmation_is_bound_and_one_use) ... ok
+test_rfc_totp_and_transactional_anti_replay_recovery (tests.test_security_runtime.SecurityRuntimeTest.test_rfc_totp_and_transactional_anti_replay_recovery) ... ok
+test_scoped_idor_and_mfa_age (tests.test_security_runtime.SecurityRuntimeTest.test_scoped_idor_and_mfa_age) ... ok
+test_preserve_0003 (tests.test_stage45_upgrade.Upgrade45.test_preserve_0003) ... ok
+test_db_scope_and_sql (tests.test_stage4_runtime.FilesTest.test_db_scope_and_sql) ... ok
+test_real_file_operations_and_denials (tests.test_stage4_runtime.FilesTest.test_real_file_operations_and_denials) ... ok
+test_copy_populated_portal_and_reject_nonempty_target (tests.test_stage4_runtime.MigrationTest.test_copy_populated_portal_and_reject_nonempty_target) ... ok
+test_aead (tests.test_storage.Storage.test_aead) ... ok
+test_fd_roots (tests.test_storage.Storage.test_fd_roots) ... ok
+test_settings (tests.test_storage.Storage.test_settings) ... ok
+test_sql (tests.test_storage.Storage.test_sql) ... ok
+test_mfa_and_project_scope_before_ipc (tests.test_storage_runtime_api.RuntimeApiTest.test_mfa_and_project_scope_before_ipc) ... ok
+
+----------------------------------------------------------------------
+Ran 50 tests in 10.053s
+
+OK (skipped=2)

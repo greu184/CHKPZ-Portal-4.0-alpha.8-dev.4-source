@@ -1,0 +1,225 @@
+{
+  "gate": "0A-2",
+  "release": "4.0.0-alpha.6",
+  "generated_at": "2026-12-14T06:00:20.998150+00:00",
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "passed": false,
+  "local_steps": [
+    {
+      "name": "regression",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-v"
+      ],
+      "exit_code": 0,
+      "status": "PASS",
+      "log": "build/alpha6/regression.log",
+      "sha256": "d37a4951b2fb861a72fcae6f1c28f2df383008a7c61482196fb2e90b94a15a3a"
+    },
+    {
+      "name": "states",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "app/domain/states.py"
+      ],
+      "exit_code": 0,
+      "status": "PASS",
+      "log": "build/alpha6/states.log",
+      "sha256": "4f7e0373bc526b586323d3b6a6f223254811e8fc717df84d0be98fa8ef4d6be5"
+    },
+    {
+      "name": "fixtures-check",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/make_fixtures.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "status": "PASS",
+      "log": "build/alpha6/fixtures-check.log",
+      "sha256": "87e8e528836906a8e7de29356ee9a83ce610d5ca9406fd61d721b21db8a5719a"
+    },
+    {
+      "name": "fixtures-generate",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/make_fixtures.py"
+      ],
+      "exit_code": 0,
+      "status": "PASS",
+      "log": "build/alpha6/fixtures-generate.log",
+      "sha256": "f91de9cc6ce4997bed5eb931600b33a1dc04ddc90a6f348fd79cdc43d2c32bfb"
+    },
+    {
+      "name": "fixtures-validate",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/validate_fixtures.py"
+      ],
+      "exit_code": 0,
+      "status": "PASS",
+      "log": "build/alpha6/fixtures-validate.log",
+      "sha256": "882c04ccf48db8b400602fce7a33c7e8fcddcee0afd1613262271be283fa64ae"
+    },
+    {
+      "name": "monitoring-render",
+      "command": [
+        "node",
+        "tests/monitoring-render.js"
+      ],
+      "exit_code": 0,
+      "status": "PASS",
+      "log": "build/alpha6/monitoring-render.log",
+      "sha256": "e0c5f0a151db8efdc3dc0127586ef0ffbe3d50182b07daff53da8f1221ed2b73"
+    },
+    {
+      "name": "js-syntax",
+      "command": [
+        "bash",
+        "-ec",
+        "for f in app/static/{core,catalog,monitoring,icons}.js; do node --check \"$f\"; done"
+      ],
+      "exit_code": 0,
+      "status": "PASS",
+      "log": "build/alpha6/js-syntax.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "shell-syntax",
+      "command": [
+        "bash",
+        "-ec",
+        "for f in install.sh scripts/*.sh; do bash -n \"$f\"; done"
+      ],
+      "exit_code": 0,
+      "status": "PASS",
+      "log": "build/alpha6/shell-syntax.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "file-limits",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/check-file-limits.py"
+      ],
+      "exit_code": 0,
+      "status": "PASS",
+      "log": "build/alpha6/file-limits.log",
+      "sha256": "85ef6865fd06225f8b7ced3b93b8cb9b496b18a5fcec463a4bcc9b5e517de111"
+    }
+  ],
+  "artifacts_sha256": {
+    "app/domain/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "app/domain/canonical.py": "54f4032c54321476532e9d0110a8659b3e59fe98cab0be5478b531b63971b868",
+    "app/domain/states.py": "df8ed6391e221a9d7d8dfab1ecbc552400a6a3ffed2ea33e523d08693899e46e",
+    "app/ingest/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "app/ingest/admin.py": "70a4641120fc8e3b55be9c83ba38be16219f0bec1f9f98383493879115d3e7b6",
+    "app/ingest/ipc.py": "f0107c5803be24e433e0c5671fdf5fcb00053e944a002f14bbf45088240a5106",
+    "app/ingest/receiver.py": "2c7a5e60eb2395664882b1d545b6b4a3c2a5b277f6927b267f715b0156868ca3",
+    "app/ingest/registry.py": "37effc31ba0db628f94874113177df0cd40c047803ac76afc1176a90c8087400",
+    "app/ingest/spool.py": "0de55db7870fc1fc11fe49c14d13400e20c606ca6a5eed07e4e2577f82bc84d7",
+    "app/ingest/validation.py": "be8d5906026dff2f5b0f656d9c533133c7cc73cf8fdaf48c47c655987bf83ac0",
+    "app/ingest/worker.py": "dfc1e64ed25994994b65ea861880c28b139cd3df9cca9a77921c15949c1e50f5",
+    "build/chkpz-contract-fixtures.json": "5c85a10b151ff9e7201c69d07c0c1bb00e9ad1bb00d61bfcf4ba4d977637346a",
+    "compose.yaml": "882cd8e526ae172d51713fb535f31d97d796329f88b903592732553807ba9d3a",
+    "contracts/chkpz-agent-ipc-v1.yaml": "59be157d3c28e30807d70f64d30d23ba5507f321b3f215975723dd13dfbd7f0c",
+    "contracts/chkpz-ingest-v1.yaml": "5bf020fe3825f6a8ae37c2f21f230e18f32b0e8d798445c7efef2dbd1fc9e6e5",
+    "contracts/chkpz-project-tasks-v1.yaml": "ddc04164cdea932eb78b9e8730d2fd53d338f7a83c955b0f717754c4c414b6b5",
+    "install.sh": "f437a554e8b6bd1d702ce5de10c74f189feb420ab7c0811e149163d3055fe588",
+    "migrations/versions/0001_foundation.py": "2850bab7f4113d33770a2c20643b399a3f61f71bab8e99794edba71db6e758fd",
+    "migrations/versions/0002_catalog.py": "11de7a6c87692bdf0aaf3614607218078a3ba5d00fc80fab26be18324860d9ac",
+    "migrations/versions/0003_ingest.py": "daa9f8f9cbeb535bbb138e449d99ef245e3ee4ac763198ec99cce3ec555d152d",
+    "migrations/versions/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "scripts/build-offline-run.sh": "f66c4f58fe8258229724212f425e25d4b55de785eabe70874fd93693f11f0fa9",
+    "scripts/configure-lan.sh": "0a055aa5bbf55359c49995f33ac7f3cf39f14c0578e0686aa940e95e415a42d3",
+    "scripts/ensure-db-accounts.sh": "7fef26551c7070d17239974f401baad2197a3ae00808a62a539ddfd16f6b7af2",
+    "scripts/ensure-ingest-db.sh": "df64e6bac5ea1ace6c096d1190b1aadd97bcd9fbf2023947dc0a3fb690700fcf",
+    "scripts/host-dependencies.sh": "3d75663dd1e1a631899afc60627782487d4b007469c41c51e1f0259ce81e896e",
+    "scripts/install-agent.sh": "ffd6d36f2fa326ab5a3b0f7e701e2035ccfe15823751f810ad7cbfa70f42d16d",
+    "scripts/install-test.sh": "d53db3b6c909cf7f3e01c78238df13f6f7a9774608740f58877b26e504571cc8",
+    "scripts/load-offline.sh": "f23eaaa2be7e6cc5d3e0ae2b51eb7ee9685599b37cc07c7e970a4d06bdfcb546",
+    "scripts/prepare-offline.sh": "c9b6ddb2a7fd4e60bf171b5ff3bcd6c33404967ea029ed1b11bf9da4e345fb2f",
+    "scripts/show-lan-links.sh": "a47e3fdcb53355c016098015ac8571d9be66b4ff4a079ce9cc0e2dc85b94d388",
+    "scripts/verify_0a1.sh": "b31e4dd7653e05e95c276b8b8ad7970b7b9412dc6245b013aea48284cb77205c",
+    "tests/test_ingest.py": "8fc5fb46dea4590eae37203fc0af3d1d2bee3f9821a1b2f3291d24dcae4d5a40",
+    "tests/test_ingest_crash.py": "35682e4318a712c1eaf6b14614df18ef81b4f9522fa9494ad60bf779132a7020",
+    "tests/test_ingest_upgrade.py": "72d79f72f4fce3b98345745badb1d9bbd9660991917e5d9dcb56d5796d392c57"
+  },
+  "gates": {
+    "G01": {
+      "status": "NOT_RUN",
+      "reason": "physical 400 MiB saturation and isolated quotas on VM"
+    },
+    "G02": {
+      "status": "NOT_RUN",
+      "reason": "local synthetic partial ACK tested; VM audited test override not verified"
+    },
+    "G03": {
+      "status": "NOT_RUN",
+      "reason": "local clock injection; MariaDB stopped >60s not verified"
+    },
+    "G04": {
+      "status": "PASS",
+      "scope": "local HTTP receipt conflict/replay; VM confirmation pending"
+    },
+    "G05": {
+      "status": "NOT_RUN",
+      "reason": "local restart and transaction/ACK failure simulation; real worker crash on MariaDB pending"
+    },
+    "G06": {
+      "status": "NOT_RUN",
+      "reason": "local horizon/conflict surrogate; real MariaDB unavailable"
+    },
+    "G07": {
+      "status": "NOT_RUN",
+      "reason": "timed 3000/30000 drain and RSS not run"
+    },
+    "G08": {
+      "status": "NOT_RUN",
+      "reason": "local malformed/oversize/rate/full SQLite page budget tested; actual disk/IPC load pending"
+    },
+    "G09": {
+      "status": "NOT_RUN",
+      "reason": "Docker isolation not tested"
+    },
+    "G10": {
+      "status": "NOT_RUN",
+      "reason": "local regression; npm toolchain, VM/update/offline actual and 1C not run"
+    }
+  },
+  "open_risks": [
+    "Docker/MariaDB/AF_UNIX unavailable in executor",
+    "physical spool sizing and runtime RSS not measured under target loads",
+    "project network attachment and grants must be verified before pilot adoption",
+    "receipt ledger retention can limit sustained accepted volume before payload quota",
+    "real offline images not created or tested"
+  ],
+  "measurements": {
+    "count": 3000,
+    "mean_payload_bytes": 985.0,
+    "physical_peak_snapshot_bytes": 4714496,
+    "physical_after_drain_bytes": 4734976,
+    "accept_seconds": 2.9493060039999364,
+    "drain_seconds": 2.539769860999968,
+    "drain_per_second": 1181.209386750825,
+    "mode": "accelerated_local_sqlite_no_arrival_not_G07",
+    "sha256": "9782961e7d2dab8d697b4ccf84357c82732dd816f8dc43131ee94429d93689ba"
+  },
+  "local_test_summary": {
+    "total": 28,
+    "pass": 26,
+    "not_run": 2,
+    "fail": 0
+  },
+  "environment": {
+    "docker": "NOT_RUN: unavailable",
+    "mariadb": "NOT_RUN: unavailable",
+    "af_unix": "NOT_RUN: EPERM",
+    "1c": "NOT_RUN: unavailable",
+    "npm_0a1": "NOT_RUN: toolchain not installed"
+  }
+}

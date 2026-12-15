@@ -1,0 +1,226 @@
+{
+  "release": "4.0.0-alpha.8-dev.1",
+  "generated_at": "2026-12-14T10:19:07.842360+00:00",
+  "release_status": "incomplete_checkpoint_not_rc1",
+  "gate_admission": false,
+  "python": "3.12.16",
+  "tool_versions": {
+    "fastapi": "0.141.1",
+    "sqlalchemy": "2.0.45",
+    "cryptography": "50.0.0",
+    "pymysql": "1.4.6",
+    "yaml": "6.0.3"
+  },
+  "local_checks_passed": true,
+  "steps": [
+    {
+      "name": "regression",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-t",
+        ".",
+        "-v"
+      ],
+      "exit_code": 0,
+      "status": "PASS",
+      "log": "build/checkpoint-1/regression.log",
+      "sha256": "2672e3e836bc066a11b04a353201521312203c69412d2e184d45c1f501b3934e"
+    },
+    {
+      "name": "states",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "app/domain/states.py"
+      ],
+      "exit_code": 0,
+      "status": "PASS",
+      "log": "build/checkpoint-1/states.log",
+      "sha256": "4f7e0373bc526b586323d3b6a6f223254811e8fc717df84d0be98fa8ef4d6be5"
+    },
+    {
+      "name": "fixtures-check",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/make_fixtures.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "status": "PASS",
+      "log": "build/checkpoint-1/fixtures-check.log",
+      "sha256": "87e8e528836906a8e7de29356ee9a83ce610d5ca9406fd61d721b21db8a5719a"
+    },
+    {
+      "name": "fixtures-validate",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/validate_fixtures.py"
+      ],
+      "exit_code": 0,
+      "status": "PASS",
+      "log": "build/checkpoint-1/fixtures-validate.log",
+      "sha256": "882c04ccf48db8b400602fce7a33c7e8fcddcee0afd1613262271be283fa64ae"
+    },
+    {
+      "name": "monitoring-render",
+      "command": [
+        "node",
+        "tests/monitoring-render.js"
+      ],
+      "exit_code": 0,
+      "status": "PASS",
+      "log": "build/checkpoint-1/monitoring-render.log",
+      "sha256": "e0c5f0a151db8efdc3dc0127586ef0ffbe3d50182b07daff53da8f1221ed2b73"
+    },
+    {
+      "name": "js-syntax",
+      "command": [
+        "bash",
+        "-ec",
+        "for f in app/static/*.js; do node --check \"$f\"; done"
+      ],
+      "exit_code": 0,
+      "status": "PASS",
+      "log": "build/checkpoint-1/js-syntax.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "shell-syntax",
+      "command": [
+        "bash",
+        "-ec",
+        "for f in install.sh scripts/*.sh; do bash -n \"$f\"; done"
+      ],
+      "exit_code": 0,
+      "status": "PASS",
+      "log": "build/checkpoint-1/shell-syntax.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "file-limits",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/check-file-limits.py"
+      ],
+      "exit_code": 0,
+      "status": "PASS",
+      "log": "build/checkpoint-1/file-limits.log",
+      "sha256": "85ef6865fd06225f8b7ced3b93b8cb9b496b18a5fcec463a4bcc9b5e517de111"
+    },
+    {
+      "name": "frozen-contracts",
+      "command": [
+        "git",
+        "diff",
+        "--exit-code",
+        "HEAD",
+        "--",
+        "contracts",
+        "app/domain/states.py",
+        "app/domain/canonical.py",
+        "migrations/versions/0001_core.py",
+        "migrations/versions/0002_catalog.py",
+        "migrations/versions/0003_ingest.py",
+        "migrations/versions/0004_storage.py",
+        "migrations/versions/0005_releases.py"
+      ],
+      "exit_code": 0,
+      "status": "PASS",
+      "log": "build/checkpoint-1/frozen-contracts.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "browser-attempt",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "tests.browser_smoke"
+      ],
+      "exit_code": 1,
+      "status": "NOT_RUN",
+      "log": "build/checkpoint-1/browser-attempt.log",
+      "sha256": "8f6a20366245406deb86fd1e63a1666ab5be3036bd17af97cf401b1a74081527"
+    }
+  ],
+  "tests": {
+    "total": 46,
+    "passed": 44,
+    "not_run": 2
+  },
+  "gates": {
+    "0A-2": "NOT_RUN",
+    "P1": "NOT_RUN",
+    "P2": "NOT_RUN"
+  },
+  "external_not_run": [
+    "Docker",
+    "MariaDB",
+    "Forgejo/Runner/registry",
+    "systemd/vault UDS",
+    "VM install/update/restore",
+    "1C",
+    "pilot rollback/adoption",
+    "real offline bundle",
+    "browser E2E",
+    "timed drain/soak",
+    "measured RPO/RTO"
+  ],
+  "completed_stages": [],
+  "incomplete_stages": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "missing_runtime": [
+    "service identities/scoped secret delivery",
+    "DB provision/adopt integration",
+    "file UID worker",
+    "verified project backup/rehearsal",
+    "SQLite to MariaDB transfer",
+    "Forgejo/OCI/Runner integration",
+    "BuildKit/CI/admission/ready/GC",
+    "deployment driver/IPC/API/UI",
+    "notifications/rules/watchdog",
+    "task transport/scheduler service/calendar UI",
+    "wiki attachments/full operational UX",
+    "self-update/DR",
+    "pilot adapters"
+  ],
+  "evidence_scope": "SQLite/TestClient and synthetic drivers; not real infrastructure",
+  "browser_install_attempt": {
+    "status": "NOT_RUN",
+    "command": [
+      "python3",
+      "-m",
+      "playwright",
+      "install",
+      "chromium"
+    ],
+    "exit_code": 1,
+    "sha256": "50652ef20bca99638b9ac2a6df4a3ea5f6a535321cfd4f608792f78230a8d9c7",
+    "reason": "Browser download failed; system wrapper has no Chromium executable"
+  },
+  "packaging_checks": [
+    {
+      "name": "installer-check",
+      "status": "PASS",
+      "exit_code": 0,
+      "scope": "earlier checkpoint-1a; final package validated separately",
+      "sha256": "e02c62d11da348d4e5b185741df6daab23b4f95b0a2f968e4f78eafc21b5376b"
+    },
+    {
+      "name": "installer-extract",
+      "status": "PASS",
+      "exit_code": 0,
+      "scope": "earlier checkpoint-1a; final package validated separately",
+      "sha256": "a136b0a93c4c4a1002d3370c0337d74e50fda6bc7dbbc0e3f0fcb399ebe376fd"
+    }
+  ]
+}

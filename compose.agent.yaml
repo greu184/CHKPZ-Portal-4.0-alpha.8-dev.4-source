@@ -1,0 +1,12 @@
+services:
+  web:
+    environment:
+      CHKPZ_STORAGE_SOCKET: /run/chkpz/storage/storage.sock
+      CHKPZ_VAULT_SOCKET: /run/chkpz/vault/vault.sock
+      CHKPZ_AGENT_SOCKET: /run/chkpz/ipc/agent.sock
+    group_add:
+      - "${CHKPZ_IPC_GID}"
+    volumes:
+      - /run/chkpz/ipc:/run/chkpz/ipc:ro
+      - /run/chkpz/vault:/run/chkpz/vault:ro
+      - /run/chkpz/storage:/run/chkpz/storage:ro

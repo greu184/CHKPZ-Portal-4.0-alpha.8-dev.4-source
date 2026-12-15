@@ -1,0 +1,5 @@
+# Этап 3 — отчёт Alpha 3 (частичная реализация)
+База SHA-256 c1a30de6671cb0a28282cefbcf45aebe3fb7f75e7cb0bdca34d1d6c85f59fe06.
+Добавлены app/agent_client, app/projects/schema, app/api/v1/catalog, migration 0002, catalogue JS/CSS, existing layout hooks. Persistent request/reservation before IPC, request-driven reconcile, status URL, global RBAC/CSRF, audit, details and metric window, logs rendered as text. 
+PASS: SQLite 0001→0002 with existing card, auth/CSRF, discover/bind/replay/read/admin log denial, core regression; direct test transport uses real Store and fake Docker. NOT_RUN: real UDS, real MariaDB, browser (Chromium binary missing), screenshots Alpha 3 (baseline screenshots are historical only).
+Open: background projection/cursor + gap/resync; actual agent health on card during stale/outage, rigorous response schema validation, comprehensive failure injection, filters/pagination beyond first 200 in UI, continuous polling/backoff, complete resource graph series/operation steps UI, accessibility and cross-screen browser verification. No scoped rights; no production admission.

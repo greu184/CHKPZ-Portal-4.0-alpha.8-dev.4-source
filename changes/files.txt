@@ -1,0 +1,67 @@
+ M README.md
+ M app/main.py
+ M app/static/core.js
+ M app/templates/index.html
+ M build/0a1-report.json
+ M build/bundle-chkpz-ingest-v1.log
+ M build/bundle-chkpz-project-tasks-v1.log
+ M build/codegen-chkpz-ingest-v1.log
+ M build/codegen-chkpz-project-tasks-v1.log
+ M build/lint-chkpz-ingest-v1.log
+ M build/lint-chkpz-project-tasks-v1.log
+ M compose.yaml
+ M pyproject.toml
+ M scripts/install-test.sh
+ M scripts/load-offline.sh
+ M scripts/prepare-offline.sh
+?? CHKPZ-02-REPORT.md
+?? CHKPZ-03-REPORT.md
+?? CHKPZ-23-REPORT.md
+?? agent/__init__.py
+?? agent/docker.py
+?? agent/metrics.py
+?? agent/protocol.py
+?? agent/server.py
+?? agent/store.py
+?? app/agent_client/__init__.py
+?? app/agent_client/client.py
+?? app/api/__init__.py
+?? app/api/v1/__init__.py
+?? app/api/v1/catalog.py
+?? app/monitoring/__init__.py
+?? app/projects/__init__.py
+?? app/projects/schema.py
+?? app/static/catalog.css
+?? app/static/catalog.js
+?? build/alpha3/all3.log
+?? build/alpha3/baseline2.log
+?? build/alpha3/browser.log
+?? build/alpha3/gate-attempt.log
+?? build/alpha3/tests-final.log
+?? build/alpha3/uds-attempt.log
+?? changes/files.txt
+?? changes/shared.patch
+?? compose.agent.yaml
+?? contracts/chkpz-agent-ipc-v1.yaml
+?? docs/agent/README.md
+?? docs/catalog/README.md
+?? docs/input/00-START-HERE.md
+?? docs/input/CHKPZ-0A-Acceptance-v1.3.md
+?? docs/input/CHKPZ-23-Integration-Contract.md
+?? docs/input/CHKPZ-Architecture-MVP.md
+?? docs/input/CHKPZ-Project-Integration.md
+?? docs/input/CHKPZ-Task-02-Agent.md
+?? docs/input/CHKPZ-Task-03-Catalog.md
+?? docs/input/CHKPZ-Technical-Design.md
+?? docs/input/SHA256SUMS
+?? docs/release/VM-CHECKLIST.md
+?? infra/systemd/chkpz-agent.service
+?? migrations/versions/0002_catalog.py
+?? scripts/install-agent.sh
+?? tests/__init__.py
+?? tests/agent/__init__.py
+?? tests/agent/test_ipc.py
+?? tests/agent/test_store.py
+?? tests/catalog/__init__.py
+?? tests/catalog/scenario.py
+?? tests/catalog/test_catalog.py

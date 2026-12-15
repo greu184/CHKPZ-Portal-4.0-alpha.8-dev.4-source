@@ -1,0 +1,25 @@
+[Unit]
+Description=CHKPZ host agent (read-only discovery)
+After=docker.service
+[Service]
+Type=simple
+User=root
+UMask=0077
+EnvironmentFile=/etc/chkpz-agent/config
+RuntimeDirectory=chkpz
+RuntimeDirectoryMode=0755
+RuntimeDirectoryPreserve=restart
+StateDirectory=chkpz-agent
+ExecStartPre=/usr/bin/install -d -m 0750 -o root -g ${CHKPZ_IPC_GID} /run/chkpz/ipc
+ExecStart=/opt/chkpz-vault/venv/bin/python -B -m agent.server --uid ${CHKPZ_WEB_UID} --gid ${CHKPZ_IPC_GID}
+WorkingDirectory=/opt/chkpz-agent
+Restart=on-failure
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/run/chkpz /var/lib/chkpz-agent
+MemoryMax=256M
+TasksMax=48
+[Install]
+WantedBy=multi-user.target

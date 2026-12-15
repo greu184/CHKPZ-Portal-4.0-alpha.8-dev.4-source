@@ -1,0 +1,13 @@
+test_bind (tests.test_lan.LAN.test_bind) ... ok
+test_mapping (tests.test_lan.LAN.test_mapping) ... ok
+test_clean_online (tests.test_host_dependencies.Dependencies.test_clean_online) ... ok
+test_existing_online (tests.test_host_dependencies.Dependencies.test_existing_online) ... ok
+test_offline_existing (tests.test_host_dependencies.Dependencies.test_offline_existing) ... ok
+test_offline_missing (tests.test_host_dependencies.Dependencies.test_offline_missing) ... ok
+test_no_network_commands_and_integrity (tests.test_offline_installer.OfflineInstaller.test_no_network_commands_and_integrity) ... ok
+test_prepare_archive_excludes_secrets (tests.test_offline_installer.OfflineInstaller.test_prepare_archive_excludes_secrets) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.481s
+
+OK

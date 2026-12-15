@@ -1,0 +1,27 @@
+/tmp/chkpz-alpha5-deps/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_rates_history_and_gap (tests.agent.test_host_monitor.HostMonitorTests.test_rates_history_and_gap) ... ok
+test_journal_socket_binding_restart (tests.agent.test_ipc.IPC.test_journal_socket_binding_restart) ... skipped 'AF_UNIX denied in executor'
+test_binding_replay_and_metrics (tests.agent.test_store.Journal.test_binding_replay_and_metrics) ... ok
+test_portal_direct_fake (tests.catalog.test_catalog.Catalog.test_portal_direct_fake) ... ok
+test_portal_real_socket (tests.catalog.test_catalog.Catalog.test_portal_real_socket) ... skipped 'AF_UNIX denied in executor'
+test_cancel (tests.test_bootstrap_password.BootstrapPassword.test_cancel) ... ok
+test_retry_length_and_mismatch (tests.test_bootstrap_password.BootstrapPassword.test_retry_length_and_mismatch) ... Password length must be 12-256 characters. Try again.
+Password length must be 12-256 characters. Try again.
+Passwords do not match. Try again.
+ok
+test_rate_limit (tests.test_core.CoreTest.test_rate_limit) ... ok
+test_workflow (tests.test_core.CoreTest.test_workflow) ... ok
+test_clean_online (tests.test_host_dependencies.Dependencies.test_clean_online) ... ok
+test_existing_online (tests.test_host_dependencies.Dependencies.test_existing_online) ... ok
+test_offline_existing (tests.test_host_dependencies.Dependencies.test_offline_existing) ... ok
+test_offline_missing (tests.test_host_dependencies.Dependencies.test_offline_missing) ... ok
+test_bind (tests.test_lan.LAN.test_bind) ... ok
+test_mapping (tests.test_lan.LAN.test_mapping) ... ok
+test_no_network_commands_and_integrity (tests.test_offline_installer.OfflineInstaller.test_no_network_commands_and_integrity) ... ok
+test_prepare_archive_excludes_secrets (tests.test_offline_installer.OfflineInstaller.test_prepare_archive_excludes_secrets) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 3.474s
+
+OK (skipped=2)
